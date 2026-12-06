@@ -35,6 +35,8 @@ public class SecurityConfig {
                 .authorizeHttpRequests(auth -> auth
                         // Các API công khai
                         .requestMatchers("/api/users/login", "/api/users/register").permitAll()
+                        // API cá nhân cho người dùng đã đăng nhập (phải đặt trước /api/users/*)
+                        .requestMatchers("/api/users/me").authenticated()
                         // API chỉ Admin được phép
                         .requestMatchers(HttpMethod.GET, "/api/users", "/api/users/*").hasRole("ADMIN")
                         .requestMatchers("/api/users/*/status").hasRole("ADMIN")

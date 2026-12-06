@@ -27,11 +27,11 @@ spring:
           predicates:
             - Path=/api/users/**
 
-        # Route tới Tour Service
+        # Route tới Tour Service (bao gồm cả ảnh upload tĩnh)
         - id: tour-service-route
           uri: http://localhost:8082
           predicates:
-            - Path=/api/tours/**, /api/destinations/**
+            - Path=/api/tours/**, /api/destinations/**, /uploads/**
 
         # Route tới Booking Service
         - id: booking-service-route

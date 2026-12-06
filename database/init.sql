@@ -25,7 +25,7 @@ CREATE TABLE users (
 
 -- Tài khoản Admin mặc định (mật khẩu: admin123 - bcrypt)
 INSERT INTO users (email, password, full_name, phone, role)
-VALUES ('admin@tourapp.com', '$2a$10$wO0I7E9V6R4V0k9p8zJ7hOTkKq9jO4cZf0yG7lM1vB8xS2a.n5mK6', 'Quản Trị Viên', '0901234567', 'ADMIN');
+VALUES ('admin@tourapp.com', '$2a$10$vhymE82e9KuoElc0eosqcu2NLYg12O6GKm936WGHqOR.eKaymKqzu', 'Quản Trị Viên', '0901234567', 'ADMIN');
 
 -- 2. DATABASE CHO TOUR SERVICE
 DROP DATABASE IF EXISTS tour_db;
@@ -75,12 +75,13 @@ CREATE TABLE tour_schedules (
 );
 
 CREATE TABLE reviews (
-    id          BIGSERIAL PRIMARY KEY,
-    tour_id     BIGINT NOT NULL REFERENCES tours(id) ON DELETE CASCADE,
-    user_id     BIGINT NOT NULL,
-    rating      INT NOT NULL CHECK (rating BETWEEN 1 AND 5),
-    comment     TEXT,
-    created_at  TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    id            BIGSERIAL PRIMARY KEY,
+    tour_id       BIGINT NOT NULL REFERENCES tours(id) ON DELETE CASCADE,
+    user_id       BIGINT NOT NULL,
+    reviewer_name VARCHAR(100) NOT NULL DEFAULT 'Khách hàng',
+    rating        INT NOT NULL CHECK (rating BETWEEN 1 AND 5),
+    comment       TEXT,
+    created_at    TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
 -- Seed dữ liệu mẫu cho Tour Service
@@ -100,23 +101,26 @@ CREATE DATABASE booking_db;
 \c booking_db;
 
 CREATE TABLE bookings (
-    id              BIGSERIAL PRIMARY KEY,
-    booking_code    VARCHAR(20) NOT NULL UNIQUE,
-    user_id         BIGINT NOT NULL,
-    tour_id         BIGINT NOT NULL,
-    num_adults      INT NOT NULL DEFAULT 1,
-    num_children    INT DEFAULT 0,
-    total_price     NUMERIC(15,0) NOT NULL,
-    contact_name    VARCHAR(100) NOT NULL,
-    contact_phone   VARCHAR(20) NOT NULL,
-    contact_email   VARCHAR(100),
-    special_request TEXT,
-    status          VARCHAR(15) NOT NULL DEFAULT 'PENDING'
-                    CHECK (status IN ('PENDING', 'CONFIRMED', 'CANCELLED', 'COMPLETED')),
-    payment_method  VARCHAR(15) NOT NULL DEFAULT 'CASH'
-                    CHECK (payment_method IN ('CASH', 'BANK_TRANSFER', 'MOMO')),
-    payment_status  VARCHAR(10) NOT NULL DEFAULT 'UNPAID'
-                    CHECK (payment_status IN ('UNPAID', 'PAID', 'REFUNDED')),
-    created_at      TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    updated_at      TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    id                 BIGSERIAL PRIMARY KEY,
+    booking_code       VARCHAR(20) NOT NULL UNIQUE,
+    user_id            BIGINT NOT NULL,
+    tour_id            BIGINT NOT NULL,
+    tour_title         VARCHAR(200) NOT NULL,
+    tour_start_date    DATE,
+    tour_thumbnail_url VARCHAR(500),
+    num_adults         INT NOT NULL DEFAULT 1,
+    num_children       INT DEFAULT 0,
+    total_price        NUMERIC(15,0) NOT NULL,
+    contact_name       VARCHAR(100) NOT NULL,
+    contact_phone      VARCHAR(20) NOT NULL,
+    contact_email      VARCHAR(100),
+    special_request    TEXT,
+    status             VARCHAR(15) NOT NULL DEFAULT 'PENDING'
+                       CHECK (status IN ('PENDING', 'CONFIRMED', 'CANCELLED', 'COMPLETED')),
+    payment_method     VARCHAR(15) NOT NULL DEFAULT 'CASH'
+                       CHECK (payment_method IN ('CASH', 'BANK_TRANSFER', 'MOMO')),
+    payment_status     VARCHAR(10) NOT NULL DEFAULT 'UNPAID'
+                       CHECK (payment_status IN ('UNPAID', 'PAID', 'REFUNDED')),
+    created_at         TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at         TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );

@@ -41,7 +41,7 @@ public class UserService {
                 .build();
 
         User savedUser = userRepository.save(user);
-        String token = jwtUtil.generateToken(savedUser.getId(), savedUser.getEmail(), savedUser.getRole().name());
+        String token = jwtUtil.generateToken(savedUser.getId(), savedUser.getEmail(), savedUser.getRole().name(), savedUser.getFullName());
 
         return AuthResponse.builder()
                 .token(token)
@@ -61,7 +61,7 @@ public class UserService {
             throw new RuntimeException("Tài khoản của bạn đã bị tạm khóa!");
         }
 
-        String token = jwtUtil.generateToken(user.getId(), user.getEmail(), user.getRole().name());
+        String token = jwtUtil.generateToken(user.getId(), user.getEmail(), user.getRole().name(), user.getFullName());
 
         return AuthResponse.builder()
                 .token(token)
