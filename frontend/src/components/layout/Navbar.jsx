@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
 import { Compass, Menu, X, User, CalendarCheck, LayoutDashboard, LogOut } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
+import NotificationBell from '../common/NotificationBell';
 
 export default function Navbar() {
   const { user, logout } = useAuth();
@@ -69,7 +70,8 @@ export default function Navbar() {
               </Link>
             </>
           ) : (
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-2.5">
+              <NotificationBell />
               <Link
                 to="/profile"
                 className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#F2ECE1] border border-[#E4DCCE] hover:border-[#1B4332] transition-colors"

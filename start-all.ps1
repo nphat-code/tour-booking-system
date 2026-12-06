@@ -8,8 +8,17 @@ $root = Split-Path -Parent $MyInvocation.MyCommand.Path
 Set-Location $root
 
 Write-Host "=====================================================" -ForegroundColor Cyan
-Write-Host "  VIETWANDER - MICROSERVICES LAUNCHER (6 SERVICES)   " -ForegroundColor Cyan
+Write-Host "  VIETWANDER - MICROSERVICES LAUNCHER (7 SERVICES)   " -ForegroundColor Cyan
 Write-Host "=====================================================" -ForegroundColor Cyan
+
+# 0. Start Docker infra (Redis, Zipkin, RabbitMQ) if Docker is available
+$dockerCmd = Get-Command docker -ErrorAction SilentlyContinue
+if ($dockerCmd) {
+    Write-Host "[INFO] Starting Docker infra (Redis, Zipkin, RabbitMQ)..." -ForegroundColor Cyan
+    docker compose up -d
+} else {
+    Write-Host "[WARN] docker command not found in PATH. Make sure Docker Desktop is running if you want Redis/Zipkin/RabbitMQ." -ForegroundColor Yellow
+}
 
 # 1. Check PostgreSQL service
 $pgSvc = Get-Service -Name "*postgres*" -ErrorAction SilentlyContinue | Select-Object -First 1
@@ -58,11 +67,12 @@ while ((Get-Date) -lt $eurekaDeadline) {
     Start-Sleep -Seconds 2
 }
 
-Start-ServiceWindow "User Service (:8081)"    $root ".\mvnw.cmd -pl user-service spring-boot:run"
-Start-ServiceWindow "Tour Service (:8082)"    $root ".\mvnw.cmd -pl tour-service spring-boot:run"
-Start-ServiceWindow "Booking Service (:8083)" $root ".\mvnw.cmd -pl booking-service spring-boot:run"
-Start-ServiceWindow "API Gateway (:8080)"     $root ".\mvnw.cmd -pl api-gateway spring-boot:run"
-Start-ServiceWindow "Frontend Vite (:5173)"   (Join-Path $root "frontend") "npm run dev"
+Start-ServiceWindow "User Service (:8081)"         $root ".\mvnw.cmd -pl user-service spring-boot:run"
+Start-ServiceWindow "Tour Service (:8082)"         $root ".\mvnw.cmd -pl tour-service spring-boot:run"
+Start-ServiceWindow "Booking Service (:8083)"      $root ".\mvnw.cmd -pl booking-service spring-boot:run"
+Start-ServiceWindow "Notification Service (:8084)" $root ".\mvnw.cmd -pl notification-service spring-boot:run"
+Start-ServiceWindow "API Gateway (:8080)"          $root ".\mvnw.cmd -pl api-gateway spring-boot:run"
+Start-ServiceWindow "Frontend Vite (:5173)"        (Join-Path $root "frontend") "npm run dev"
 
 Write-Host ""
 Write-Host "Waiting for API Gateway (:8080) and Frontend (:5173) to become ready..." -ForegroundColor Cyan
@@ -86,7 +96,9 @@ Write-Host "  SYSTEM READY!" -ForegroundColor Green
 Write-Host "  Frontend     : http://localhost:5173" -ForegroundColor White
 Write-Host "  API Gateway  : http://localhost:8080" -ForegroundColor White
 Write-Host "  Eureka UI    : http://localhost:8761" -ForegroundColor Cyan
-Write-Host "  Swagger UIs  : :8081/swagger-ui.html | :8082/swagger-ui.html | :8083/swagger-ui.html" -ForegroundColor Gray
+Write-Host "  Zipkin UI    : http://localhost:9411" -ForegroundColor Cyan
+Write-Host "  RabbitMQ UI  : http://localhost:15672 (guest/guest)" -ForegroundColor Cyan
+Write-Host "  Swagger UIs  : :8081 | :8082 | :8083 | :8084 /swagger-ui.html" -ForegroundColor Gray
 Write-Host "  ---------------------------------------------------" -ForegroundColor DarkGray
 Write-Host "  Admin Demo  : admin@tourapp.com / admin123" -ForegroundColor Yellow
 Write-Host "  Member Demo : minh.nguyen@vietwander.vn / 123456" -ForegroundColor Yellow

@@ -12,6 +12,8 @@ import com.tourapp.tour.repository.DestinationRepository;
 import com.tourapp.tour.repository.ReviewRepository;
 import com.tourapp.tour.repository.TourRepository;
 import jakarta.persistence.criteria.Predicate;
+import org.springframework.cache.annotation.CacheEvict;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
@@ -89,6 +91,7 @@ public class TourService {
     }
 
     @Transactional(readOnly = true)
+    @Cacheable(value = "tours", key = "#id")
     public TourResponse getTourById(Long id) {
         Tour tour = tourRepository.findById(id)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Không tìm thấy tour với ID: " + id));
@@ -96,6 +99,7 @@ public class TourService {
     }
 
     @Transactional
+    @CacheEvict(value = {"tours", "destinations"}, allEntries = true)
     public TourResponse createTour(TourRequest request) {
         validateDates(request);
         Destination destination = destinationRepository.findById(request.getDestinationId())
@@ -109,6 +113,7 @@ public class TourService {
     }
 
     @Transactional
+    @CacheEvict(value = {"tours", "destinations"}, allEntries = true)
     public TourResponse updateTour(Long id, TourRequest request) {
         validateDates(request);
         Tour tour = tourRepository.findById(id)
@@ -123,6 +128,7 @@ public class TourService {
     }
 
     @Transactional
+    @CacheEvict(value = {"tours", "destinations"}, allEntries = true)
     public void deleteTour(Long id) {
         if (!tourRepository.existsById(id)) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Không tìm thấy tour với ID: " + id);

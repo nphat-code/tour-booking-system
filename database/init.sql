@@ -124,3 +124,20 @@ CREATE TABLE bookings (
     created_at         TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     updated_at         TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
+
+-- 4. DATABASE CHO NOTIFICATION SERVICE
+DROP DATABASE IF EXISTS notification_db;
+CREATE DATABASE notification_db;
+
+\c notification_db;
+
+CREATE TABLE notifications (
+    id           BIGSERIAL PRIMARY KEY,
+    user_id      BIGINT NOT NULL,
+    title        VARCHAR(200) NOT NULL,
+    message      TEXT NOT NULL,
+    type         VARCHAR(30) NOT NULL DEFAULT 'BOOKING',
+    booking_code VARCHAR(30),
+    is_read      BOOLEAN NOT NULL DEFAULT FALSE,
+    created_at   TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);

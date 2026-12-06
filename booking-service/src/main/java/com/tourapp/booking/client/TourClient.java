@@ -11,3 +11,4 @@ public interface TourClient {
     @GetMapping("/api/tours/{id}")
     TourInfoDto getTourById(@PathVariable("id") Long id);
 }
+

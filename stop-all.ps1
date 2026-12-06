@@ -1,4 +1,4 @@
-$ports = @(8761, 8080, 8081, 8082, 8083, 5173)
+$ports = @(8761, 8080, 8081, 8082, 8083, 8084, 5173)
 Write-Host "Stopping VietWander services on ports: $($ports -join ', ')..." -ForegroundColor Yellow
 
 $killed = 0

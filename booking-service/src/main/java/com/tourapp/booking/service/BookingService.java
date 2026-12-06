@@ -1,14 +1,13 @@
 package com.tourapp.booking.service;
 
-import com.tourapp.booking.client.TourClient;
 import com.tourapp.booking.dto.*;
+import com.tourapp.booking.event.BookingEventPublisher;
 import com.tourapp.booking.model.Booking;
 import com.tourapp.booking.model.BookingStatus;
 import com.tourapp.booking.model.PaymentMethod;
 import com.tourapp.booking.model.PaymentStatus;
 import com.tourapp.booking.repository.BookingRepository;
 import com.tourapp.booking.security.UserPrincipal;
-import feign.FeignException;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -24,26 +23,19 @@ import java.util.stream.Collectors;
 public class BookingService {
 
     private final BookingRepository bookingRepository;
-    private final TourClient tourClient;
+    private final TourClientService tourClientService;
+    private final BookingEventPublisher eventPublisher;
 
-    public BookingService(BookingRepository bookingRepository, TourClient tourClient) {
+    public BookingService(BookingRepository bookingRepository,
+                          TourClientService tourClientService,
+                          BookingEventPublisher eventPublisher) {
         this.bookingRepository = bookingRepository;
-        this.tourClient = tourClient;
+        this.tourClientService = tourClientService;
+        this.eventPublisher = eventPublisher;
     }
 
     public TourInfoDto fetchTourInfo(Long tourId) {
-        try {
-            TourInfoDto tour = tourClient.getTourById(tourId);
-            if (tour == null) {
-                throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Không tìm thấy tour với ID: " + tourId);
-            }
-            return tour;
-        } catch (FeignException.NotFound ex) {
-            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Không tìm thấy tour với ID: " + tourId);
-        } catch (FeignException ex) {
-            throw new ResponseStatusException(HttpStatus.SERVICE_UNAVAILABLE,
-                    "Không thể kết nối tới Tour Service qua OpenFeign: " + ex.getMessage());
-        }
+        return tourClientService.getTourInfo(tourId);
     }
 
     @Transactional
@@ -92,7 +84,9 @@ public class BookingService {
         booking.setPaymentMethod(request.getPaymentMethod() != null ? request.getPaymentMethod() : PaymentMethod.CASH);
         booking.setPaymentStatus(PaymentStatus.UNPAID);
 
-        return mapToResponse(bookingRepository.save(booking));
+        Booking saved = bookingRepository.save(booking);
+        eventPublisher.publishCreated(saved);
+        return mapToResponse(saved);
     }
 
     public List<BookingResponse> getMyBookings(UserPrincipal principal) {
@@ -125,7 +119,11 @@ public class BookingService {
         if (booking.getPaymentStatus() == PaymentStatus.PAID) {
             booking.setPaymentStatus(PaymentStatus.REFUNDED);
         }
-        return mapToResponse(bookingRepository.save(booking));
+        Booking saved = bookingRepository.save(booking);
+        eventPublisher.publishStatusUpdated(saved,
+                "Đã hủy đơn " + saved.getBookingCode(),
+                "Đơn đặt tour \"" + saved.getTourTitle() + "\" của bạn đã được hủy thành công.");
+        return mapToResponse(saved);
     }
 
     public Map<String, Object> getBookedSeats(Long tourId) {
@@ -159,7 +157,12 @@ public class BookingService {
             booking.setPaymentStatus(request.getPaymentStatus());
         }
 
-        return mapToResponse(bookingRepository.save(booking));
+        Booking saved = bookingRepository.save(booking);
+        eventPublisher.publishStatusUpdated(saved,
+                "Cập nhật đơn " + saved.getBookingCode(),
+                "Đơn \"" + saved.getTourTitle() + "\" đã chuyển sang trạng thái "
+                        + saved.getStatus().name() + " (Thanh toán: " + saved.getPaymentStatus().name() + ").");
+        return mapToResponse(saved);
     }
 
     public StatsResponse getStats() {

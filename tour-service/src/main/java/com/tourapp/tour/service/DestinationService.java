@@ -5,6 +5,8 @@ import com.tourapp.tour.dto.DestinationResponse;
 import com.tourapp.tour.model.Destination;
 import com.tourapp.tour.repository.DestinationRepository;
 import com.tourapp.tour.repository.TourRepository;
+import org.springframework.cache.annotation.CacheEvict;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.data.domain.Sort;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
@@ -25,6 +27,7 @@ public class DestinationService {
         this.tourRepository = tourRepository;
     }
 
+    @Cacheable(value = "destinations", key = "'all'")
     public List<DestinationResponse> getAll() {
         return destinationRepository.findAll(Sort.by(Sort.Direction.ASC, "id")).stream()
                 .map(this::mapToResponse)
@@ -38,6 +41,7 @@ public class DestinationService {
     }
 
     @Transactional
+    @CacheEvict(value = "destinations", allEntries = true)
     public DestinationResponse create(DestinationRequest request) {
         if (destinationRepository.existsByNameIgnoreCase(request.getName().trim())) {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "Điểm đến đã tồn tại: " + request.getName());
@@ -50,6 +54,7 @@ public class DestinationService {
     }
 
     @Transactional
+    @CacheEvict(value = "destinations", allEntries = true)
     public DestinationResponse update(Long id, DestinationRequest request) {
         Destination dest = destinationRepository.findById(id)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Không tìm thấy điểm đến với ID: " + id));
@@ -60,6 +65,7 @@ public class DestinationService {
     }
 
     @Transactional
+    @CacheEvict(value = "destinations", allEntries = true)
     public void delete(Long id) {
         if (!destinationRepository.existsById(id)) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Không tìm thấy điểm đến với ID: " + id);

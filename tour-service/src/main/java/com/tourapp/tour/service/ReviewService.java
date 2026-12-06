@@ -7,6 +7,7 @@ import com.tourapp.tour.model.Tour;
 import com.tourapp.tour.repository.ReviewRepository;
 import com.tourapp.tour.repository.TourRepository;
 import com.tourapp.tour.security.UserPrincipal;
+import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -36,6 +37,7 @@ public class ReviewService {
     }
 
     @Transactional
+    @CacheEvict(value = "tours", key = "#tourId")
     public ReviewResponse createReview(Long tourId, ReviewRequest request, UserPrincipal principal) {
         Tour tour = tourRepository.findById(tourId)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Không tìm thấy tour với ID: " + tourId));
