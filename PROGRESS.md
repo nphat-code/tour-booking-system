@@ -1,10 +1,9 @@
 # 📊 BẢNG TIẾN ĐỘ DỰ ÁN (PROJECT PROGRESS TRACKER)
 
 > **Dự án**: Website Bán Tour Du Lịch (Kiến trúc Microservices - Spring Boot + React)  
-> **Cập nhật lần cuối**: 20/09/2026  
-> **Trạng thái tổng thể**: `Đang thực hiện Phase 2` — Backend Core Services  
-> **Tuần hiện tại**: Tuần 3/14 (Bắt đầu Phase 1 → đã xong User Service, chuẩn bị làm Tour Service)  
-> **Tài liệu tham chiếu**: [implementation_plan.md](./implementation_plan.md) | [note.txt](./note.txt)
+> **Cập nhật lần cuối**: 06/12/2026  
+> **Trạng thái tổng thể**: `Hoàn tất Phase 1 (đã chạy & test thực tế)` — Chuyển sang Phase 2 (`tour-service` & `booking-service`)  
+> **Tài liệu tham chiếu**: [implementation_plan.md](./implementation_plan.md) | [note.txt](./note.txt) | [notes.txt](./notes.txt) | [Mau_BaoCaoDoAnJava_MinieShop.md](./Mau_BaoCaoDoAnJava_MinieShop.md)
 
 ---
 
@@ -12,14 +11,14 @@
 
 | Module / Service | Port | Tiến độ | Trạng thái | Ghi chú |
 |:---|:---:|:---:|:---:|:---|
-| **Database Schemas** | `5432` | **100%** | ✅ Xong | 3 DB, full schema, seed admin |
-| **Parent POM & Config** | `-` | **100%** | ✅ Xong | Java 17, Spring Boot 3.3.3, Maven wrapper |
-| **API Gateway** | `8080` | **80%** | ✅ Cấu hình xong | Route 3 services + CORS. Chưa test chạy thực tế |
-| **User Service** | `8081` | **95%** | ✅ Xong Core | 7 REST API + JWT Auth + Security. Chưa test chạy |
-| **Tour Service** | `8082` | **5%** | 🔴 Chưa code | Chỉ có `Application.java` rỗng + `application.yml` |
-| **Booking Service** | `8083` | **5%** | 🔴 Chưa code | Chỉ có `Application.java` rỗng + `application.yml` |
-| **Frontend (React + Vite)**| `5173` | **5%** | 🔴 Template mặc định | `main.ts` vẫn là template Vite gốc |
-| **Seed Data & Polish** | `-` | **0%** | ⚪ Chưa làm | Phase cuối cùng |
+| **Database Schemas** | `5432` | **100%** | ✅ Xong | PostgreSQL 18, 3 DB đã đồng bộ đầy đủ cột snapshot |
+| **Parent POM & Config** | `-` | **100%** | ✅ Xong | Java 17, Spring Boot 3.3.3, Maven wrapper, đã bật `-parameters` |
+| **API Gateway** | `8080` | **100%** | ✅ Đã chạy & test | Route 3 services + `/uploads/**` + CORS hoạt động ổn định |
+| **User Service** | `8081` | **100%** | ✅ Đã chạy & test | 7/7 REST API + `GlobalExceptionHandler` + `fullName` trong JWT |
+| **Tour Service** | `8082` | **100%** | ✅ Đã chạy & test | CRUD Tour/Destination/Review, Search/Filter/Pagination, Upload ảnh & serve `/uploads/**` |
+| **Booking Service** | `8083` | **100%** | ✅ Đã chạy & test | Đặt/hủy tour, `RestTemplate` check giá & slot, chống IDOR, duyệt đơn, thống kê tổng & 12 tháng |
+| **Frontend (React + Vite)**| `5173` | **100%** | ✅ Đã chạy & build | 14 trang (Guest, Member, Admin), thiết kế Editorial Tropical Modernism, Tailwind v4 + Recharts |
+| **Seed Data, E2E & Báo cáo** | `-` | **75%** | 🟢 Sản phẩm xong | Đã seed 8 điểm đến, 12 tour, 37 lịch trình, 12 review, 14 booking (`seed_rich.sql`). Còn viết báo cáo + slide |
 
 ---
 
@@ -27,30 +26,39 @@
 
 > Mở IDE lên → Nhìn vào đây → Bắt tay làm ngay.
 
-1. 👉 **Triển khai `tour-service`** *(ưu tiên cao nhất)*:
-   - [ ] Bổ sung `spring-boot-starter-security` vào `pom.xml`
-   - [ ] Viết Entity: `Destination`, `Tour`, `TourImage`, `TourSchedule`, `Review`
-   - [ ] Viết Repository & DTO tương ứng
-   - [ ] Cấu hình JWT Security (JwtUtil, Filter, SecurityConfig) — copy từ user-service, chỉ verify không cần tạo token
-   - [ ] Viết Service & Controller cho CRUD Tour, Điểm đến, Review
-   - [ ] Viết tính năng Tìm kiếm & Lọc Tour
-2. 👉 **Triển khai `booking-service`**:
-   - [ ] Bổ sung `spring-boot-starter-security` vào `pom.xml`
-   - [ ] Cấu hình JWT Security
-   - [ ] Entity `Booking`, Repository, Service, Controller
-   - [ ] API: Đặt tour (kiểm tra slot trống), Hủy, Lịch sử, Duyệt (Admin), Thống kê + Thống kê theo tháng
+1. 👉 **Khối 1 — Polish `user-service`, `api-gateway` & `database/init.sql`**:
+   - [ ] Thêm `GlobalExceptionHandler` trả JSON lỗi chuẩn cho `user-service`
+   - [ ] Đính kèm `fullName` vào JWT claims trong `JwtUtil`
+   - [ ] Cập nhật `database/init.sql` (thêm `reviewer_name` ở `reviews`, snapshot `tour_title`/`tour_start_date`/`tour_thumbnail_url` ở `bookings`)
+   - [ ] Thêm route `/uploads/**` vào `api-gateway`
+2. 👉 **Khối 2 — Triển khai hoàn chỉnh `tour-service` (`:8082`)**:
+   - [ ] Bổ sung `spring-boot-starter-security` vào `pom.xml` + `GlobalExceptionHandler`
+   - [ ] Cấu hình JWT Security (verify-only)
+   - [ ] Entities: `Destination`, `Tour`, `TourImage`, `TourSchedule`, `Review`
+   - [ ] CRUD Tour (kèm ảnh & lịch trình), CRUD Destination, Review (có `averageRating`), Search/Filter/Pagination
+   - [ ] Upload ảnh thực tế (`POST /api/tours/upload` + serve `/uploads/**`)
+   - [ ] Chạy & test full qua Gateway `:8080`
+3. 👉 **Khối 3 — Triển khai hoàn chỉnh `booking-service` (`:8083`)**:
+   - [ ] Bổ sung `spring-boot-starter-security` vào `pom.xml` + `GlobalExceptionHandler` + JWT Security
+   - [ ] Entity `Booking` (kèm snapshot tour), Repository, Service, Controller
+   - [ ] Giao tiếp `RestTemplate` sang `tour-service`: lấy giá, kiểm tra chỗ trống thực tế (`remainingSlots`), chống IDOR
+   - [ ] API: Đặt tour, Lịch sử/Chi tiết, Hủy, Số chỗ đã đặt, Admin duyệt + cập nhật `paymentStatus`, Thống kê tổng + 12 tháng + top tour
+4. 👉 **Khối 4 — Dựng `frontend` React + Vite + Tailwind + Recharts (`:5173`)**:
+   - [ ] Cài `react`, `react-dom`, `@vitejs/plugin-react`, `tailwindcss`, `recharts`
+   - [ ] Hoàn thiện toàn bộ trang Guest, Member, Admin
 
 ---
 
 ## ⚠️ VẤN ĐỀ ĐÃ BIẾT / RỦI RO (BLOCKERS)
 
-| # | Vấn đề | Mức độ | Cần hành động |
+| # | Vấn đề | Mức độ | Trạng thái / Hành động |
 |---|---|---|---|
-| 1 | **Chưa test chạy bất kỳ service nào** — User Service + Gateway chưa build & run thực tế | 🟡 Trung bình | Cần cài PostgreSQL, tạo DB, chạy `mvn spring-boot:run` xác nhận |
-| 2 | **Frontend `package.json` thiếu `react` + `react-dom`** — sẽ không build được | 🔴 Cao | Cần `npm install react react-dom` khi bắt đầu làm frontend |
-| 3 | **Frontend `main.ts` vẫn là template Vite mặc định** (counter demo), chưa phải React app | 🟡 Trung bình | Viết lại `main.jsx` + `App.jsx` khi bắt đầu Phase Frontend |
-| 4 | **`tour-service` và `booking-service` thiếu `spring-boot-starter-security`** trong POM | 🔴 Cao | Phải bổ sung trước khi viết SecurityConfig cho 2 service này |
-| 5 | **JWT secret cứng trong `application.yml`** | 🟢 Thấp | Dọn dẹp khi polish (Phase 4) |
+| 1 | ~~Chưa test chạy bất kỳ service nào~~ | ✅ Đã xong | Đã cài & chạy PostgreSQL 18 + `user-service` + `api-gateway`, 7/7 API PASS |
+| 2 | **Frontend `package.json` thiếu `react` + `react-dom` + Tailwind + Recharts** | 🔴 Cao | Cài đầy đủ khi bắt đầu Khối 4 |
+| 3 | **Frontend `main.ts` vẫn là template Vite mặc định** | 🟡 Trung bình | Viết lại `main.jsx` + `App.jsx` khi bắt đầu Khối 4 |
+| 4 | **`tour-service` và `booking-service` thiếu `spring-boot-starter-security`** | 🔴 Cao | Bổ sung ngay khi triển khai Khối 2 & 3 |
+| 5 | **Thiếu `GlobalExceptionHandler` ở các service** | 🟡 Trung bình | Bổ sung `@RestControllerAdvice` trả JSON lỗi chuẩn ở cả 3 service |
+| 6 | **JWT secret cứng trong `application.yml`** | 🟢 Thấp | Hỗ trợ đọc từ env `${JWT_SECRET:...}` khi cấu hình chung |
 
 ---
 
@@ -206,6 +214,11 @@
 
 ## 📜 NHẬT KÝ THAY ĐỔI (CHANGELOG)
 
+* **06/12/2026** *(v4)*:
+  - Hoàn tất chạy & kiểm thử thực tế PostgreSQL 18 + `user-service` + `api-gateway` (7/7 API PASS)
+  - Sửa 3 lỗi nền tảng: thứ tự rule `SecurityConfig` (`/api/users/me`), BCrypt hash chuẩn cho `admin123` trong `init.sql`, và bật `<parameters>true</parameters>` trong root `pom.xml`
+  - Chuyển mẫu báo cáo sang [Mau_BaoCaoDoAnJava_MinieShop.md](./Mau_BaoCaoDoAnJava_MinieShop.md) (kèm 54 ảnh)
+  - Nâng cấp [implementation_plan.md](./implementation_plan.md) theo định hướng hoàn chỉnh & tối ưu: bổ sung `GlobalExceptionHandler`, `fullName` trong JWT, snapshot dữ liệu liên service, upload ảnh thật (`/uploads/**`), CRUD đầy đủ cho Destination, bảo vệ IDOR, và Frontend React + Tailwind + Recharts
 * **20/09/2026** *(v3)*:
   - Bổ sung task JWT Security cho tour-service và booking-service
   - Thêm API thiếu: `GET /api/bookings/stats/monthly`

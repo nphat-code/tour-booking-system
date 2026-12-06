@@ -8,9 +8,9 @@
 | **Kiến trúc** | Microservice (Web App 3) |
 | **Backend** | Java Spring Boot 3.x × 4 projects |
 | **Frontend** | React + Vite × 1 project |
-| **Database** | PostgreSQL (shared server, mỗi service 1 schema riêng) |
+| **Database** | PostgreSQL 18 (shared server, mỗi service 1 database riêng) |
 | **Team** | 1 người |
-| **Trình độ** | Mới học → Plan thiết kế hợp lý, có hướng dẫn từng bước |
+| **Mục tiêu** | Sản phẩm hoàn chỉnh, tối ưu, chuẩn kiến trúc Microservices cho báo cáo & demo cuối kỳ |
 
 ---
 
@@ -40,8 +40,9 @@ graph TB
 
     FE -->|"HTTP"| GW
     GW -->|"/api/users/**"| US
-    GW -->|"/api/tours/**"| TS
+    GW -->|"/api/tours/**, /api/destinations/**, /uploads/**"| TS
     GW -->|"/api/bookings/**"| BS
+    BS -.->|"RestTemplate (giá & slot)"| TS
     US --> DB1
     TS --> DB2
     BS --> DB3
@@ -134,12 +135,13 @@ CREATE TABLE tour_schedules (
 
 -- Đánh giá tour
 CREATE TABLE reviews (
-    id          BIGSERIAL PRIMARY KEY,
-    tour_id     BIGINT NOT NULL REFERENCES tours(id) ON DELETE CASCADE,
-    user_id     BIGINT NOT NULL,                  -- ID từ User Service
-    rating      INT NOT NULL CHECK (rating BETWEEN 1 AND 5),
-    comment     TEXT,
-    created_at  TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    id            BIGSERIAL PRIMARY KEY,
+    tour_id       BIGINT NOT NULL REFERENCES tours(id) ON DELETE CASCADE,
+    user_id       BIGINT NOT NULL,                -- ID từ User Service (lấy từ JWT)
+    reviewer_name VARCHAR(100) NOT NULL,          -- Snapshot tên người đánh giá (từ JWT)
+    rating        INT NOT NULL CHECK (rating BETWEEN 1 AND 5),
+    comment       TEXT,
+    created_at    TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 ```
 
@@ -152,25 +154,28 @@ CREATE DATABASE booking_db;
 \c booking_db;
 
 CREATE TABLE bookings (
-    id              BIGSERIAL PRIMARY KEY,
-    booking_code    VARCHAR(20) NOT NULL UNIQUE,  -- 'BK-20261001-001'
-    user_id         BIGINT NOT NULL,              -- ID từ User Service
-    tour_id         BIGINT NOT NULL,              -- ID từ Tour Service
-    num_adults      INT NOT NULL DEFAULT 1,
-    num_children    INT DEFAULT 0,
-    total_price     NUMERIC(15,0) NOT NULL,
-    contact_name    VARCHAR(100) NOT NULL,
-    contact_phone   VARCHAR(20) NOT NULL,
-    contact_email   VARCHAR(100),
-    special_request TEXT,
-    status          VARCHAR(15) NOT NULL DEFAULT 'PENDING'
-                    CHECK (status IN ('PENDING', 'CONFIRMED', 'CANCELLED', 'COMPLETED')),
-    payment_method  VARCHAR(15) NOT NULL DEFAULT 'CASH'
-                    CHECK (payment_method IN ('CASH', 'BANK_TRANSFER', 'MOMO')),
-    payment_status  VARCHAR(10) NOT NULL DEFAULT 'UNPAID'
-                    CHECK (payment_status IN ('UNPAID', 'PAID', 'REFUNDED')),
-    created_at      TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    updated_at      TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    id                 BIGSERIAL PRIMARY KEY,
+    booking_code       VARCHAR(20) NOT NULL UNIQUE,  -- 'BK-20261206-001'
+    user_id            BIGINT NOT NULL,              -- ID từ User Service (lấy từ JWT)
+    tour_id            BIGINT NOT NULL,              -- ID từ Tour Service
+    tour_title         VARCHAR(200) NOT NULL,        -- Snapshot tên tour (lấy từ Tour Service)
+    tour_start_date    DATE,                         -- Snapshot ngày khởi hành
+    tour_thumbnail_url VARCHAR(500),                 -- Snapshot ảnh đại diện tour
+    num_adults         INT NOT NULL DEFAULT 1,
+    num_children       INT DEFAULT 0,
+    total_price        NUMERIC(15,0) NOT NULL,
+    contact_name       VARCHAR(100) NOT NULL,
+    contact_phone      VARCHAR(20) NOT NULL,
+    contact_email      VARCHAR(100),
+    special_request    TEXT,
+    status             VARCHAR(15) NOT NULL DEFAULT 'PENDING'
+                       CHECK (status IN ('PENDING', 'CONFIRMED', 'CANCELLED', 'COMPLETED')),
+    payment_method     VARCHAR(15) NOT NULL DEFAULT 'CASH'
+                       CHECK (payment_method IN ('CASH', 'BANK_TRANSFER', 'MOMO')),
+    payment_status     VARCHAR(10) NOT NULL DEFAULT 'UNPAID'
+                       CHECK (payment_status IN ('UNPAID', 'PAID', 'REFUNDED')),
+    created_at         TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at         TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 ```
 
@@ -194,29 +199,40 @@ CREATE TABLE bookings (
 
 | Method | Endpoint | Role | Mô tả |
 |--------|----------|------|--------|
-| GET | `/api/tours` | PUBLIC | Danh sách tour (có phân trang, lọc) |
-| GET | `/api/tours/{id}` | PUBLIC | Chi tiết 1 tour |
-| GET | `/api/tours/search?keyword=&dest=&minPrice=&maxPrice=` | PUBLIC | Tìm kiếm tour |
-| POST | `/api/tours` | ADMIN | Tạo tour mới |
-| PUT | `/api/tours/{id}` | ADMIN | Cập nhật tour |
-| DELETE | `/api/tours/{id}` | ADMIN | Xóa tour |
+| GET | `/api/tours` | PUBLIC | Danh sách tour (phân trang, lọc keyword/destination/giá/sắp xếp, kèm averageRating) |
+| GET | `/api/tours/{id}` | PUBLIC | Chi tiết 1 tour (kèm ảnh, lịch trình từng ngày, đánh giá) |
+| GET | `/api/tours/search?keyword=&dest=&minPrice=&maxPrice=` | PUBLIC | Tìm kiếm & lọc tour nâng cao |
+| POST | `/api/tours` | ADMIN | Tạo tour mới (kèm danh sách ảnh & lịch trình) |
+| PUT | `/api/tours/{id}` | ADMIN | Cập nhật tour (kèm ảnh, lịch trình, trạng thái active) |
+| DELETE | `/api/tours/{id}` | ADMIN | Xóa / vô hiệu hóa tour |
+| POST | `/api/tours/upload` | ADMIN | Upload ảnh thực tế (trả URL `/uploads/...`, hỗ trợ song song dán URL ảnh) |
 | GET | `/api/destinations` | PUBLIC | Danh sách điểm đến |
-| POST | `/api/destinations` | ADMIN | Thêm điểm đến |
-| GET | `/api/tours/{id}/reviews` | PUBLIC | Xem đánh giá tour |
-| POST | `/api/tours/{id}/reviews` | MEMBER | Viết đánh giá |
+| GET | `/api/destinations/{id}` | PUBLIC | Chi tiết điểm đến |
+| POST | `/api/destinations` | ADMIN | Thêm điểm đến mới |
+| PUT | `/api/destinations/{id}` | ADMIN | Cập nhật điểm đến |
+| DELETE | `/api/destinations/{id}` | ADMIN | Xóa điểm đến |
+| GET | `/api/tours/{id}/reviews` | PUBLIC | Xem danh sách đánh giá tour |
+| POST | `/api/tours/{id}/reviews` | MEMBER | Viết đánh giá (rating 1-5 + comment, tự gắn `reviewer_name` từ JWT) |
 
 ### 📋 Booking Service (`:8083`)
 
 | Method | Endpoint | Role | Mô tả |
 |--------|----------|------|--------|
-| POST | `/api/bookings` | MEMBER | Đặt tour mới |
+| POST | `/api/bookings` | MEMBER | Đặt tour mới (gọi `tour-service` lấy giá, kiểm tra chỗ trống, tính `total_price`, lưu snapshot) |
 | GET | `/api/bookings/my` | MEMBER | Lịch sử booking của tôi |
-| GET | `/api/bookings/my/{id}` | MEMBER | Chi tiết 1 booking của tôi |
-| PUT | `/api/bookings/my/{id}/cancel` | MEMBER | Hủy booking |
-| GET | `/api/bookings` | ADMIN | Tất cả bookings |
-| PUT | `/api/bookings/{id}/status` | ADMIN | Duyệt/hủy booking |
-| GET | `/api/bookings/stats` | ADMIN | Thống kê doanh thu |
-| GET | `/api/bookings/stats/monthly` | ADMIN | Doanh thu theo tháng |
+| GET | `/api/bookings/my/{id}` | MEMBER | Chi tiết 1 booking của tôi (có kiểm tra quyền sở hữu IDOR) |
+| PUT | `/api/bookings/my/{id}/cancel` | MEMBER | Hủy booking của tôi (chỉ khi `PENDING`/`CONFIRMED`) |
+| GET | `/api/bookings/tour/{tourId}/booked-seats` | PUBLIC | Tổng số chỗ đã đặt (chưa hủy) của 1 tour để hiển thị chỗ trống |
+| GET | `/api/bookings` | ADMIN | Tất cả bookings (hỗ trợ lọc theo status/paymentStatus) |
+| PUT | `/api/bookings/{id}/status` | ADMIN | Duyệt/Hủy/Hoàn thành booking & cập nhật `paymentStatus` (`UNPAID`/`PAID`/`REFUNDED`) |
+| GET | `/api/bookings/stats` | ADMIN | Thống kê tổng quan (doanh thu, tổng đơn theo trạng thái, top tour) |
+| GET | `/api/bookings/stats/monthly` | ADMIN | Doanh thu & số đơn theo 12 tháng |
+
+> [!TIP]
+> **Chuẩn hóa kỹ thuật chung cho cả 3 Backend Services:**
+> - **GlobalExceptionHandler (`@RestControllerAdvice`)**: Mọi lỗi validation (`400`), không tìm thấy (`404`), xung đột/hết chỗ (`409`), không đủ quyền (`403`) đều trả JSON thống nhất `{ timestamp, status, error, message, fieldErrors }`.
+> - **JWT Claims mở rộng**: `user-service` đính kèm `userId`, `email`, `role`, `fullName` trong JWT để `tour-service` và `booking-service` xác thực độc lập (verify-only) mà không cần gọi ngược `user-service`.
+> - **Maven Compiler `-parameters`**: Đã bật ở root `pom.xml` để Spring Boot 3.3 resolve `@PathVariable` & `@RequestParam` ổn định trên mọi module.
 
 ---
 
@@ -370,16 +386,16 @@ c:\Study\HK1Nam3\J2EE\Project\
 
 | Layer | Công nghệ | Lý do |
 |-------|-----------|-------|
-| **Frontend** | React 18 + Vite | Nhanh, nhẹ, dễ học |
-| **Routing** | React Router DOM v6 | SPA routing chuẩn |
-| **HTTP Client** | Axios | Dễ config JWT interceptor |
-| **UI Library** | Ant Design hoặc CSS thuần | Ant Design cho UI đẹp nhanh |
-| **Backend** | Spring Boot 3.2+ | Yêu cầu đề bài |
-| **ORM** | Spring Data JPA + Hibernate | Chuẩn Java enterprise |
-| **Security** | Spring Security + JWT (jjwt) | Phân quyền 3 roles |
-| **Gateway** | Spring Cloud Gateway | Route requests giữa services |
-| **Database** | PostgreSQL 16 | Mạnh mẽ, hỗ trợ JSON, full-text search tốt |
-| **Build** | Maven | Chuẩn cho Spring Boot |
+| **Frontend** | React 19 + Vite | Nhanh, nhẹ, hiện đại |
+| **Routing** | React Router DOM v7 | SPA routing chuẩn + ProtectedRoute theo role |
+| **HTTP Client** | Axios | JWT interceptor tự động, trỏ về Gateway `:8080` |
+| **UI & Charts** | Tailwind CSS + `lucide-react` + Recharts | Dựng giao diện du lịch đẹp, responsive + biểu đồ doanh thu Admin |
+| **Backend** | Spring Boot 3.3.3 (Java 17) | Chuẩn Java enterprise, đa module Maven |
+| **ORM** | Spring Data JPA + Hibernate | Quản lý entity, phân trang, tìm kiếm Specification |
+| **Security** | Spring Security + JWT (`jjwt`) + BCrypt | Stateless auth, phân quyền 3 roles, bảo vệ IDOR |
+| **Gateway** | Spring Cloud Gateway 2023.0.3 | Route requests + CORS tập trung + route `/uploads/**` |
+| **Database** | PostgreSQL 18 | 3 database độc lập (`user_db`, `tour_db`, `booking_db`) |
+| **Build** | Maven Wrapper (`mvnw.cmd`) | Nhất quán môi trường build trên mọi máy |
 
 ---
 
