@@ -64,3 +64,9 @@ Thumbs.db
 # Environment variables
 .env
 .env.*.local
+
+# Local reference report template & personal notes
+Mau_BaoCaoDoAnJava_MinieShop.docx
+Mau_BaoCaoDoAnJava_MinieShop.md
+mau_baocao_images/
+notes.txt
