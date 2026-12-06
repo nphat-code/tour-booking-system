@@ -9,8 +9,6 @@
 
 ### ĐỀ TÀI: XÂY DỰNG WEBSITE BÁN TOUR DU LỊCH — VIETWANDER (KIẾN TRÚC MICROSERVICES)
 
-- **Ngành**: Công Nghệ Thông Tin
-- **Chuyên ngành**: Công Nghệ Phần Mềm
 - **Giảng viên hướng dẫn**: Thầy Nguyễn Thanh Phước
 - **Sinh viên thực hiện**: Nguyễn Tấn Phát — MSSV: `3124410265`
 - **TP. Hồ Chí Minh, tháng 12 năm 2026**
