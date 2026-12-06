@@ -1,25 +1,25 @@
 # BÁO CÁO ĐỒ ÁN HỌC PHẦN
 
 **BỘ GIÁO DỤC VÀ ĐÀO TẠO**  
-**TRƯỜNG ĐẠI HỌC ...** *(điền tên trường)*
+**TRƯỜNG ĐẠI HỌC SÀI GÒN**
 
 ---
 
-## ĐỒ ÁN HỌC PHẦN: LẬP TRÌNH ỨNG DỤNG VỚI JAVA (J2EE)
+## ĐỒ ÁN HỌC PHẦN: CHUYÊN ĐỀ J2EE
 
 ### ĐỀ TÀI: XÂY DỰNG WEBSITE BÁN TOUR DU LỊCH — VIETWANDER (KIẾN TRÚC MICROSERVICES)
 
 - **Ngành**: Công Nghệ Thông Tin
 - **Chuyên ngành**: Công Nghệ Phần Mềm
 - **Giảng viên hướng dẫn**: Thầy Nguyễn Thanh Phước
-- **Sinh viên thực hiện**: *(Điền Họ tên — MSSV)*
+- **Sinh viên thực hiện**: Nguyễn Tấn Phát — MSSV: `3124410265`
 - **TP. Hồ Chí Minh, tháng 12 năm 2026**
 
 ---
 
 # LỜI CAM ĐOAN
 
-Em xin cam đoan nội dung Đồ Án Học Phần Lập Trình Ứng Dụng Với Java *"Xây dựng Website Bán Tour Du Lịch — VietWander"* là sản phẩm do em trực tiếp thực hiện. Những nội dung được trình bày trong báo cáo là kết quả của quá trình học tập, tìm hiểu và triển khai thực tế. Tất cả tài liệu tham khảo đều có nguồn gốc rõ ràng và được trích dẫn đầy đủ.
+Em xin cam đoan nội dung Đồ Án Học Phần Chuyên đề J2EE *"Xây dựng Website Bán Tour Du Lịch — VietWander"* là sản phẩm do em trực tiếp thực hiện. Những nội dung được trình bày trong báo cáo là kết quả của quá trình học tập, tìm hiểu và triển khai thực tế. Tất cả tài liệu tham khảo đều có nguồn gốc rõ ràng và được trích dẫn đầy đủ.
 
 Em xin chịu trách nhiệm về lời cam đoan của mình.
 
@@ -192,7 +192,7 @@ frontend/src/
 
 | STT | Họ và tên | MSSV | Công việc thực hiện | Đánh giá (%) |
 | :---: | :--- | :--- | :--- | :---: |
-| 1 | *(Điền họ tên của bạn)* | *(MSSV)* | Thiết kế kiến trúc, cơ sở dữ liệu, xây dựng 4 Backend services, Frontend React và báo cáo | 100% |
+| 1 | Nguyễn Tấn Phát | 3124410265 | Thiết kế kiến trúc, cơ sở dữ liệu, xây dựng 6 Backend services, hạ tầng Docker, Frontend React và báo cáo | 100% |
 
 ## 3.2 Hạn chế và hướng phát triển
 
