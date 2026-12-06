@@ -80,8 +80,10 @@ Em xin chịu trách nhiệm về lời cam đoan của mình.
 
 ### 1.1.2 Các kỹ thuật và chức năng đã áp dụng
 
-- Xây dựng theo kiến trúc **Microservices (Web App 3)**: 1 ứng dụng Frontend SPA (React + Vite) giao tiếp qua **Spring Cloud Gateway (`:8080`)**, đăng ký và định tuyến động qua **Spring Cloud Netflix Eureka (`:8761`)** đến 3 dịch vụ backend độc lập: **User Service (`:8081`)**, **Tour Service (`:8082`)**, **Booking Service (`:8083`)**.
-- Tách **3 cơ sở dữ liệu PostgreSQL độc lập** (`user_db`, `tour_db`, `booking_db`) theo mô hình Database-per-Service.
+- Xây dựng theo kiến trúc **Microservices (Web App 3)**: 1 ứng dụng Frontend SPA (React + Vite) giao tiếp qua **Spring Cloud Gateway (`:8080`)**, đăng ký và định tuyến động qua **Spring Cloud Netflix Eureka (`:8761`)** đến 4 dịch vụ nghiệp vụ độc lập: **User Service (`:8081`)**, **Tour Service (`:8082`)**, **Booking Service (`:8083`)** và **Notification Service (`:8084`)**.
+- Tách **4 cơ sở dữ liệu PostgreSQL độc lập** (`user_db`, `tour_db`, `booking_db`, `notification_db`) theo mô hình Database-per-Service.
+- Tích hợp hạ tầng Docker Compose gồm **Redis (`:6379`)** để cache danh sách điểm đến và chi tiết tour (`@Cacheable` / `@CacheEvict`), **RabbitMQ (`:5672` / `:15672`)** để xử lý sự kiện đặt/cập nhật đơn bất đồng bộ sang Notification Service, và **Zipkin (`:9411`)** thu thập Distributed Tracing (Micrometer) xuyên suốt các service.
+- Bọc lời gọi **OpenFeign** từ Booking Service sang Tour Service bằng **Resilience4j Circuit Breaker** để trả fallback `503` khi Tour Service gián đoạn.
 - Xác thực không trạng thái bằng **Spring Security + JWT (`jjwt`) + mã hóa mật khẩu BCrypt**; chỉ User Service cấp token, hai service còn lại tự xác minh token độc lập và kiểm tra quyền (`ROLE_ADMIN` / `authenticated`).
 - Kiểm tra quyền sở hữu tài nguyên (chống IDOR) ở Booking Service: thành viên chỉ được xem và hủy các đơn thuộc về chính mình.
 - Giao tiếp liên service bằng **Spring Cloud OpenFeign (`@FeignClient("tour-service")`)**: Booking Service gọi sang Tour Service thông qua Eureka để lấy giá chính xác từ server và kiểm tra số chỗ còn trống thực tế trước khi tạo đơn (trả `HTTP 409 Conflict` nếu vượt số chỗ).
@@ -125,7 +127,9 @@ Project/
 ├── api-gateway/                      # :8080 — Spring Cloud Gateway (lb:// Routing + CORS)
 ├── user-service/                     # :8081 — controller, dto, exception, model, repository, security, service
 ├── tour-service/                     # :8082 — config, controller, dto, exception, model, repository, security, service, uploads/
-└── booking-service/                  # :8083 — controller, dto, exception, model, repository, security, service
+├── booking-service/                  # :8083 — OpenFeign, Resilience4j, RabbitMQ Publisher, Stats
+├── notification-service/             # :8084 — RabbitMQ Consumer, Thông báo Member
+└── docker-compose.yml                # Redis (:6379), Zipkin (:9411), RabbitMQ (:5672/:15672)
 ```
 
 > *[Chèn Hình 3: ảnh chụp cây thư mục Backend trong IDE]*
@@ -200,7 +204,7 @@ frontend/src/
 ### Hướng phát triển tiếp theo
 - Tích hợp cổng thanh toán trực tuyến (VNPay / MoMo sandbox) có xử lý callback tự động cập nhật `payment_status`.
 - Bổ sung `notification-service` để gửi email xác nhận đơn đặt tour và khôi phục mật khẩu.
-- Đóng gói toàn bộ hệ thống bằng Docker Compose và bổ sung Redis Cache cho các truy vấn danh sách tour.
+- Đóng gói cả 6 Spring Boot services và Frontend thành container Docker để triển khai trên môi trường cloud.
 
 ---
 

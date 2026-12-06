@@ -25,15 +25,22 @@ flowchart TB
 
     subgraph Services["Backend Microservices - Spring Boot 3.3.3 & Java 17"]
         US["User Service :8081\nAuth · BCrypt · JWT · Swagger · Actuator"]
-        TS["Tour Service :8082\nCRUD · Filter · Review · Upload · Swagger"]
-        BS["Booking Service :8083\nĐặt/Hủy · OpenFeign · Stats · Swagger"]
+        TS["Tour Service :8082\nCRUD · Filter · Review · Upload · Redis Cache"]
+        BS["Booking Service :8083\nĐặt/Hủy · OpenFeign · Resilience4j · Stats"]
+        NS["Notification Service :8084\nRabbitMQ Consumer · Thông báo Member"]
+    end
+
+    subgraph Infra["Docker Compose Infrastructure"]
+        RD[("Redis :6379\nCache Tour & Điểm đến")]
+        MQ["RabbitMQ :5672 / :15672\ntourapp.exchange · Event Bus"]
+        ZK["Zipkin :9411\nDistributed Tracing"]
     end
 
     subgraph Storage["Database-per-Service - PostgreSQL 18 :5432 & File Storage"]
         DB1[("user_db\nusers")]
-        DB2[("tour_db\ndestinations · tours\ntour_images · tour_schedules · reviews")]
-        FS["Local Static Storage\n/uploads/*.jpg"]
+        DB2[("tour_db\n5 bảng + /uploads")]
         DB3[("booking_db\nbookings")]
+        DB4[("notification_db\nnotifications")]
     end
 
     G --> FE
@@ -46,17 +53,25 @@ flowchart TB
     US -.->|"Register"| EU
     TS -.->|"Register"| EU
     BS -.->|"Register"| EU
+    NS -.->|"Register"| EU
 
     GW -->|"lb://user-service"| US
     GW -->|"lb://tour-service"| TS
     GW -->|"lb://booking-service"| BS
+    GW -->|"lb://notification-service"| NS
 
-    BS -.->|"OpenFeign @FeignClient('tour-service')\nLấy giá, kiểm tra chỗ trống & snapshot tour"| TS
+    BS -.->|"OpenFeign + CircuitBreaker\nGET /api/tours/{id}"| TS
+    BS -.->|"Publish booking.*"| MQ
+    MQ -.->|"Consume queue"| NS
+    TS -.->|"@Cacheable / @CacheEvict"| RD
+
+    GW -.->|"Spans"| ZK
+    BS -.->|"Spans"| ZK
 
     US --> DB1
     TS --> DB2
-    TS --> FS
     BS --> DB3
+    NS --> DB4
 ```
 
 ---
@@ -151,12 +166,24 @@ erDiagram
         TIMESTAMP updated_at
     }
 
+    NOTIFICATIONS {
+        BIGSERIAL id PK
+        BIGINT user_id "Logical ref -> user_db.users"
+        VARCHAR title
+        TEXT message
+        VARCHAR type "BOOKING_CREATED | BOOKING_UPDATED"
+        VARCHAR booking_code
+        BOOLEAN is_read
+        TIMESTAMP created_at
+    }
+
     DESTINATIONS ||--o{ TOURS : "has"
     TOURS ||--o{ TOUR_IMAGES : "has"
     TOURS ||--o{ TOUR_SCHEDULES : "has"
     TOURS ||--o{ REVIEWS : "receives"
     USERS ||..o{ REVIEWS : "writes (cross-DB user_id)"
     USERS ||..o{ BOOKINGS : "places (cross-DB user_id)"
+    USERS ||..o{ NOTIFICATIONS : "receives (cross-DB user_id)"
     TOURS ||..o{ BOOKINGS : "booked in (cross-DB tour_id)"
 ```
 
