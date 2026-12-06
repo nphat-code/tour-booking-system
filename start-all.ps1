@@ -8,7 +8,7 @@ $root = Split-Path -Parent $MyInvocation.MyCommand.Path
 Set-Location $root
 
 Write-Host "=====================================================" -ForegroundColor Cyan
-Write-Host "  VIETWANDER - MICROSERVICES LAUNCHER (5 SERVICES)   " -ForegroundColor Cyan
+Write-Host "  VIETWANDER - MICROSERVICES LAUNCHER (6 SERVICES)   " -ForegroundColor Cyan
 Write-Host "=====================================================" -ForegroundColor Cyan
 
 # 1. Check PostgreSQL service
@@ -49,6 +49,15 @@ function Start-ServiceWindow($title, $workDir, $cmd) {
     Write-Host "[STARTED] $title" -ForegroundColor Green
 }
 
+# Start Eureka Discovery Server first
+Start-ServiceWindow "Discovery Server Eureka (:8761)" $root ".\mvnw.cmd -pl discovery-server spring-boot:run"
+Write-Host "Waiting for Eureka Discovery Server (:8761)..." -ForegroundColor Cyan
+$eurekaDeadline = (Get-Date).AddSeconds(40)
+while ((Get-Date) -lt $eurekaDeadline) {
+    if ((Test-NetConnection -ComputerName localhost -Port 8761 -WarningAction SilentlyContinue).TcpTestSucceeded) { break }
+    Start-Sleep -Seconds 2
+}
+
 Start-ServiceWindow "User Service (:8081)"    $root ".\mvnw.cmd -pl user-service spring-boot:run"
 Start-ServiceWindow "Tour Service (:8082)"    $root ".\mvnw.cmd -pl tour-service spring-boot:run"
 Start-ServiceWindow "Booking Service (:8083)" $root ".\mvnw.cmd -pl booking-service spring-boot:run"
@@ -74,9 +83,10 @@ while ((Get-Date) -lt $deadline -and (-not $gwReady -or -not $feReady)) {
 Write-Host ""
 Write-Host "=====================================================" -ForegroundColor Green
 Write-Host "  SYSTEM READY!" -ForegroundColor Green
-Write-Host "  Frontend    : http://localhost:5173" -ForegroundColor White
-Write-Host "  API Gateway : http://localhost:8080" -ForegroundColor White
-Write-Host "  Services    : User(:8081) | Tour(:8082) | Booking(:8083)" -ForegroundColor Gray
+Write-Host "  Frontend     : http://localhost:5173" -ForegroundColor White
+Write-Host "  API Gateway  : http://localhost:8080" -ForegroundColor White
+Write-Host "  Eureka UI    : http://localhost:8761" -ForegroundColor Cyan
+Write-Host "  Swagger UIs  : :8081/swagger-ui.html | :8082/swagger-ui.html | :8083/swagger-ui.html" -ForegroundColor Gray
 Write-Host "  ---------------------------------------------------" -ForegroundColor DarkGray
 Write-Host "  Admin Demo  : admin@tourapp.com / admin123" -ForegroundColor Yellow
 Write-Host "  Member Demo : minh.nguyen@vietwander.vn / 123456" -ForegroundColor Yellow

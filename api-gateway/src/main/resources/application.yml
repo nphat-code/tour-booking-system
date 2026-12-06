@@ -21,20 +21,33 @@ spring:
             allowedHeaders: "*"
             allowCredentials: true
       routes:
-        # Route tới User Service
+        # Route tới User Service qua Eureka LoadBalancer
         - id: user-service-route
-          uri: http://localhost:8081
+          uri: lb://user-service
           predicates:
             - Path=/api/users/**
 
-        # Route tới Tour Service (bao gồm cả ảnh upload tĩnh)
+        # Route tới Tour Service (bao gồm ảnh upload tĩnh) qua Eureka LoadBalancer
         - id: tour-service-route
-          uri: http://localhost:8082
+          uri: lb://tour-service
           predicates:
             - Path=/api/tours/**, /api/destinations/**, /uploads/**
 
-        # Route tới Booking Service
+        # Route tới Booking Service qua Eureka LoadBalancer
         - id: booking-service-route
-          uri: http://localhost:8083
+          uri: lb://booking-service
           predicates:
             - Path=/api/bookings/**
+
+eureka:
+  client:
+    service-url:
+      defaultZone: ${EUREKA_URL:http://localhost:8761/eureka/}
+  instance:
+    prefer-ip-address: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info

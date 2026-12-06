@@ -1,5 +1,6 @@
 package com.tourapp.booking.service;
 
+import com.tourapp.booking.client.TourClient;
 import com.tourapp.booking.dto.*;
 import com.tourapp.booking.model.Booking;
 import com.tourapp.booking.model.BookingStatus;
@@ -7,13 +8,10 @@ import com.tourapp.booking.model.PaymentMethod;
 import com.tourapp.booking.model.PaymentStatus;
 import com.tourapp.booking.repository.BookingRepository;
 import com.tourapp.booking.security.UserPrincipal;
-import org.springframework.beans.factory.annotation.Value;
+import feign.FeignException;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import org.springframework.web.client.HttpClientErrorException;
-import org.springframework.web.client.ResourceAccessException;
-import org.springframework.web.client.RestTemplate;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.math.BigDecimal;
@@ -26,29 +24,25 @@ import java.util.stream.Collectors;
 public class BookingService {
 
     private final BookingRepository bookingRepository;
-    private final RestTemplate restTemplate;
+    private final TourClient tourClient;
 
-    @Value("${tour-service.url:http://localhost:8082}")
-    private String tourServiceUrl;
-
-    public BookingService(BookingRepository bookingRepository, RestTemplate restTemplate) {
+    public BookingService(BookingRepository bookingRepository, TourClient tourClient) {
         this.bookingRepository = bookingRepository;
-        this.restTemplate = restTemplate;
+        this.tourClient = tourClient;
     }
 
     public TourInfoDto fetchTourInfo(Long tourId) {
-        String url = tourServiceUrl + "/api/tours/" + tourId;
         try {
-            TourInfoDto tour = restTemplate.getForObject(url, TourInfoDto.class);
+            TourInfoDto tour = tourClient.getTourById(tourId);
             if (tour == null) {
                 throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Không tìm thấy tour với ID: " + tourId);
             }
             return tour;
-        } catch (HttpClientErrorException.NotFound ex) {
+        } catch (FeignException.NotFound ex) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Không tìm thấy tour với ID: " + tourId);
-        } catch (ResourceAccessException ex) {
+        } catch (FeignException ex) {
             throw new ResponseStatusException(HttpStatus.SERVICE_UNAVAILABLE,
-                    "Không thể kết nối tới Tour Service để kiểm tra thông tin tour");
+                    "Không thể kết nối tới Tour Service qua OpenFeign: " + ex.getMessage());
         }
     }
 

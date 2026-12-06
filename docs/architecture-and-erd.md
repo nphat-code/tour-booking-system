@@ -18,14 +18,15 @@ flowchart TB
         FE["React 19 + Vite SPA :5173\nTailwind CSS · Recharts · Axios JWT"]
     end
 
-    subgraph Gateway["Entry Point"]
-        GW["API Gateway :8080\nSpring Cloud Gateway\nRouting · Global CORS · Forward Bearer JWT"]
+    subgraph Gateway["Entry Point & Service Discovery"]
+        GW["API Gateway :8080\nSpring Cloud Gateway\nRoute lb:// · Global CORS · Forward JWT"]
+        EU["Discovery Server :8761\nSpring Cloud Netflix Eureka\nService Registry & Health"]
     end
 
     subgraph Services["Backend Microservices - Spring Boot 3.3.3 & Java 17"]
-        US["User Service :8081\nAuth · BCrypt · Cấp JWT · RBAC · Quản lý User"]
-        TS["Tour Service :8082\nCRUD Tour & Điểm đến · Lọc/Phân trang · Review · Upload Ảnh"]
-        BS["Booking Service :8083\nĐặt/Hủy Tour · Check Slot · Chống IDOR · Thống Kê"]
+        US["User Service :8081\nAuth · BCrypt · JWT · Swagger · Actuator"]
+        TS["Tour Service :8082\nCRUD · Filter · Review · Upload · Swagger"]
+        BS["Booking Service :8083\nĐặt/Hủy · OpenFeign · Stats · Swagger"]
     end
 
     subgraph Storage["Database-per-Service - PostgreSQL 18 :5432 & File Storage"]
@@ -41,11 +42,16 @@ flowchart TB
 
     FE -->|"HTTP REST + Authorization: Bearer JWT"| GW
 
-    GW -->|"/api/users/**"| US
-    GW -->|"/api/tours/**, /api/destinations/**, /uploads/**"| TS
-    GW -->|"/api/bookings/**"| BS
+    GW -.->|"Fetch Registry"| EU
+    US -.->|"Register"| EU
+    TS -.->|"Register"| EU
+    BS -.->|"Register"| EU
 
-    BS -.->|"RestTemplate HTTP GET /api/tours/{id}\nLấy giá, kiểm tra chỗ trống & snapshot tour"| TS
+    GW -->|"lb://user-service"| US
+    GW -->|"lb://tour-service"| TS
+    GW -->|"lb://booking-service"| BS
+
+    BS -.->|"OpenFeign @FeignClient('tour-service')\nLấy giá, kiểm tra chỗ trống & snapshot tour"| TS
 
     US --> DB1
     TS --> DB2

@@ -33,8 +33,9 @@ public class SecurityConfig {
                 .csrf(AbstractHttpConfigurer::disable)
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
-                        // Các API công khai
+                        // Các API công khai + Swagger + Actuator
                         .requestMatchers("/api/users/login", "/api/users/register").permitAll()
+                        .requestMatchers("/v3/api-docs/**", "/swagger-ui/**", "/swagger-ui.html", "/actuator/health", "/actuator/info").permitAll()
                         // API cá nhân cho người dùng đã đăng nhập (phải đặt trước /api/users/*)
                         .requestMatchers("/api/users/me").authenticated()
                         // API chỉ Admin được phép

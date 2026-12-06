@@ -80,11 +80,12 @@ Em xin chịu trách nhiệm về lời cam đoan của mình.
 
 ### 1.1.2 Các kỹ thuật và chức năng đã áp dụng
 
-- Xây dựng theo kiến trúc **Microservices (Web App 3)**: 1 ứng dụng Frontend SPA (React + Vite) giao tiếp qua **Spring Cloud Gateway (`:8080`)** đến 3 dịch vụ backend độc lập: **User Service (`:8081`)**, **Tour Service (`:8082`)**, **Booking Service (`:8083`)**.
+- Xây dựng theo kiến trúc **Microservices (Web App 3)**: 1 ứng dụng Frontend SPA (React + Vite) giao tiếp qua **Spring Cloud Gateway (`:8080`)**, đăng ký và định tuyến động qua **Spring Cloud Netflix Eureka (`:8761`)** đến 3 dịch vụ backend độc lập: **User Service (`:8081`)**, **Tour Service (`:8082`)**, **Booking Service (`:8083`)**.
 - Tách **3 cơ sở dữ liệu PostgreSQL độc lập** (`user_db`, `tour_db`, `booking_db`) theo mô hình Database-per-Service.
 - Xác thực không trạng thái bằng **Spring Security + JWT (`jjwt`) + mã hóa mật khẩu BCrypt**; chỉ User Service cấp token, hai service còn lại tự xác minh token độc lập và kiểm tra quyền (`ROLE_ADMIN` / `authenticated`).
 - Kiểm tra quyền sở hữu tài nguyên (chống IDOR) ở Booking Service: thành viên chỉ được xem và hủy các đơn thuộc về chính mình.
-- Giao tiếp liên service bằng **RestTemplate**: Booking Service gọi sang Tour Service để lấy giá chính xác từ server và kiểm tra số chỗ còn trống thực tế trước khi tạo đơn (trả `HTTP 409 Conflict` nếu vượt số chỗ).
+- Giao tiếp liên service bằng **Spring Cloud OpenFeign (`@FeignClient("tour-service")`)**: Booking Service gọi sang Tour Service thông qua Eureka để lấy giá chính xác từ server và kiểm tra số chỗ còn trống thực tế trước khi tạo đơn (trả `HTTP 409 Conflict` nếu vượt số chỗ).
+- Tích hợp **SpringDoc OpenAPI (Swagger UI)** cho tài liệu API trực quan và **Spring Boot Actuator** (`/actuator/health`) giám sát trạng thái các service.
 - Tìm kiếm và lọc đa tiêu chí bằng **Spring Data JPA `Specification`** kết hợp phân trang và sắp xếp.
 - Hỗ trợ **upload ảnh cục bộ** trong Tour Service và phục vụ ảnh tĩnh qua đường dẫn `/uploads/**` đi qua API Gateway.
 - Chuẩn hóa phản hồi lỗi bằng **`@RestControllerAdvice` (`GlobalExceptionHandler`)** ở cả 3 service, trả JSON thống nhất `{ timestamp, status, error, message, fieldErrors }`.
@@ -120,7 +121,8 @@ Project/
 ├── database/
 │   ├── init.sql                      # Script khởi tạo 3 database
 │   └── seed_rich.sql                 # Dữ liệu mẫu (8 điểm đến, 12 tour, 14 booking)
-├── api-gateway/                      # :8080 — Spring Cloud Gateway (Routing + CORS)
+├── discovery-server/                 # :8761 — Spring Cloud Netflix Eureka Server
+├── api-gateway/                      # :8080 — Spring Cloud Gateway (lb:// Routing + CORS)
 ├── user-service/                     # :8081 — controller, dto, exception, model, repository, security, service
 ├── tour-service/                     # :8082 — config, controller, dto, exception, model, repository, security, service, uploads/
 └── booking-service/                  # :8083 — controller, dto, exception, model, repository, security, service
@@ -198,7 +200,7 @@ frontend/src/
 ### Hướng phát triển tiếp theo
 - Tích hợp cổng thanh toán trực tuyến (VNPay / MoMo sandbox) có xử lý callback tự động cập nhật `payment_status`.
 - Bổ sung `notification-service` để gửi email xác nhận đơn đặt tour và khôi phục mật khẩu.
-- Đóng gói toàn bộ hệ thống bằng Docker Compose, bổ sung Eureka Service Discovery và Redis Cache cho các truy vấn danh sách tour.
+- Đóng gói toàn bộ hệ thống bằng Docker Compose và bổ sung Redis Cache cho các truy vấn danh sách tour.
 
 ---
 

@@ -16,7 +16,8 @@
 | **API Gateway** | `8080` | **100%** | ✅ Đã chạy & test | Route 3 services + `/uploads/**` + CORS hoạt động ổn định |
 | **User Service** | `8081` | **100%** | ✅ Đã chạy & test | 7/7 REST API + `GlobalExceptionHandler` + `fullName` trong JWT |
 | **Tour Service** | `8082` | **100%** | ✅ Đã chạy & test | CRUD Tour/Destination/Review, Search/Filter/Pagination, Upload ảnh & serve `/uploads/**` |
-| **Booking Service** | `8083` | **100%** | ✅ Đã chạy & test | Đặt/hủy tour, `RestTemplate` check giá & slot, chống IDOR, duyệt đơn, thống kê tổng & 12 tháng |
+| **Booking Service** | `8083` | **100%** | ✅ Đã chạy & test | Đặt/hủy tour, **OpenFeign** + Eureka, chống IDOR, duyệt đơn, thống kê, Swagger + Actuator |
+| **Discovery Server (Eureka)** | `8761` | **100%** | ✅ Đã chạy & test | Service Registry (`http://localhost:8761`), Gateway định tuyến `lb://...` |
 | **Frontend (React + Vite)**| `5173` | **100%** | ✅ Đã chạy & build | 14 trang (Guest, Member, Admin), thiết kế Editorial Tropical Modernism, Tailwind v4 + Recharts |
 | **Seed Data, E2E & Báo cáo** | `-` | **75%** | 🟢 Sản phẩm xong | Đã seed 8 điểm đến, 12 tour, 37 lịch trình, 12 review, 14 booking (`seed_rich.sql`). Còn viết báo cáo + slide |
 

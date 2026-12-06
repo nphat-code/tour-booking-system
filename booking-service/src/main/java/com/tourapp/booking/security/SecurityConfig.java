@@ -26,8 +26,9 @@ public class SecurityConfig {
                 .csrf(AbstractHttpConfigurer::disable)
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
-                        // Công khai: kiểm tra số chỗ đã đặt của 1 tour
+                        // Công khai: kiểm tra số chỗ đã đặt của 1 tour + Swagger + Actuator
                         .requestMatchers(HttpMethod.GET, "/api/bookings/tour/*/booked-seats").permitAll()
+                        .requestMatchers("/v3/api-docs/**", "/swagger-ui/**", "/swagger-ui.html", "/actuator/health", "/actuator/info").permitAll()
                         // API cho thành viên đã đăng nhập
                         .requestMatchers(HttpMethod.POST, "/api/bookings").authenticated()
                         .requestMatchers("/api/bookings/my", "/api/bookings/my/**").authenticated()

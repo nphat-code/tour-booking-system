@@ -12,6 +12,7 @@
     <description>Hệ thống đặt tour du lịch kiến trúc Microservice</description>
 
     <modules>
+        <module>discovery-server</module>
         <module>api-gateway</module>
         <module>user-service</module>
         <module>tour-service</module>
