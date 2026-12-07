@@ -1,0 +1,196 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 880" width="1600" height="880">
+  <defs>
+    <style>
+      .f { font-family: 'Segoe UI', Arial, sans-serif; }
+      .m { font-family: 'Consolas', monospace; }
+      .layer-lbl { font-family: 'Segoe UI', Arial, sans-serif; font-size: 13px; font-weight: 700; letter-spacing: 2px; fill: #7B8C82; }
+    </style>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#14261C" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <!-- Canvas Background -->
+  <rect x="0" y="0" width="1600" height="880" rx="24" fill="#FAF7F2"/>
+  <rect x="16" y="16" width="1568" height="848" rx="18" fill="#FFFFFF" stroke="#E4DCCE" stroke-width="2"/>
+
+  <!-- ================= TẦNG 1: CLIENT & API GATEWAY ================= -->
+  <text x="48" y="52" class="layer-lbl">TẦNG 1 · CLIENT &amp; ENTRY POINT</text>
+
+  <!-- Users Pill -->
+  <rect x="48" y="70" width="235" height="96" rx="16" fill="#F2ECE1" stroke="#D6CCBC" stroke-width="1.5"/>
+  <text x="165" y="106" text-anchor="middle" class="f" font-size="18" font-weight="700" fill="#14261C">3 Nhóm Người Dùng</text>
+  <text x="165" y="136" text-anchor="middle" class="f" font-size="14" fill="#4A5D52">Guest · Member · Admin</text>
+
+  <!-- Arrow Users -> FE -->
+  <line x1="283" y1="118" x2="348" y2="118" stroke="#1B4332" stroke-width="3"/>
+  <polygon points="358,118 344,111 344,125" fill="#1B4332"/>
+
+  <!-- Frontend SPA -->
+  <rect x="360" y="66" width="330" height="104" rx="16" fill="#14261C" filter="url(#shadow)"/>
+  <text x="525" y="104" text-anchor="middle" class="f" font-size="20" font-weight="700" fill="#FAF7F2">React 19 + Vite SPA</text>
+  <text x="525" y="129" text-anchor="middle" class="m" font-size="15" font-weight="700" fill="#E59866">:5173</text>
+  <text x="525" y="153" text-anchor="middle" class="f" font-size="13" fill="#B7C4BC">Tailwind CSS v4 · Recharts · Axios JWT</text>
+
+  <!-- Arrow FE -> API Gateway -->
+  <line x1="690" y1="118" x2="878" y2="118" stroke="#1B4332" stroke-width="3"/>
+  <polygon points="888,118 874,111 874,125" fill="#1B4332"/>
+  <rect x="706" y="88" width="160" height="24" rx="6" fill="#FAF7F2"/>
+  <text x="786" y="105" text-anchor="middle" class="m" font-size="12.5" font-weight="700" fill="#1B4332">HTTP + Bearer JWT</text>
+
+  <!-- API Gateway -->
+  <rect x="890" y="62" width="440" height="112" rx="16" fill="#C85A32" filter="url(#shadow)"/>
+  <text x="1110" y="100" text-anchor="middle" class="f" font-size="22" font-weight="700" fill="#FFFFFF">API Gateway (:8080)</text>
+  <text x="1110" y="126" text-anchor="middle" class="f" font-size="14.5" font-weight="600" fill="#FDE8DC">Spring Cloud Gateway</text>
+  <text x="1110" y="150" text-anchor="middle" class="f" font-size="13" fill="#FAF7F2">Định tuyến động lb:// · Global CORS · Forward JWT</text>
+
+  <!-- Eureka badge connected to Gateway -->
+  <line x1="1330" y1="118" x2="1360" y2="118" stroke="#1B4332" stroke-width="2.5" stroke-dasharray="5,4"/>
+  <polygon points="1368,118 1356,112 1356,124" fill="#1B4332"/>
+  <rect x="1370" y="74" width="182" height="88" rx="14" fill="#F2ECE1" stroke="#1B4332" stroke-width="2"/>
+  <text x="1461" y="106" text-anchor="middle" class="f" font-size="16" font-weight="700" fill="#1B4332">Eureka Server</text>
+  <text x="1461" y="128" text-anchor="middle" class="m" font-size="14" font-weight="700" fill="#C85A32">:8761</text>
+  <text x="1461" y="148" text-anchor="middle" class="f" font-size="12" fill="#4A5D52">Service Registry</text>
+
+  <!-- ================= ROUTING BUS FROM API GATEWAY TO 4 SERVICES ================= -->
+  <line x1="1110" y1="174" x2="1110" y2="216" stroke="#1B4332" stroke-width="3"/>
+  <line x1="215" y1="216" x2="1385" y2="216" stroke="#1B4332" stroke-width="3"/>
+
+  <!-- 4 vertical drops with proper downward arrowheads -->
+  <line x1="215" y1="216" x2="215" y2="278" stroke="#1B4332" stroke-width="3"/>
+  <polygon points="215,286 208,273 222,273" fill="#1B4332"/>
+
+  <line x1="605" y1="216" x2="605" y2="278" stroke="#1B4332" stroke-width="3"/>
+  <polygon points="605,286 598,273 612,273" fill="#1B4332"/>
+
+  <line x1="995" y1="216" x2="995" y2="278" stroke="#1B4332" stroke-width="3"/>
+  <polygon points="995,286 988,273 1002,273" fill="#1B4332"/>
+
+  <line x1="1385" y1="216" x2="1385" y2="278" stroke="#1B4332" stroke-width="3"/>
+  <polygon points="1385,286 1378,273 1392,273" fill="#1B4332"/>
+
+  <!-- Route Labels on Bus -->
+  <rect x="130" y="228" width="170" height="24" rx="6" fill="#FAF7F2"/>
+  <text x="215" y="245" text-anchor="middle" class="m" font-size="12.5" font-weight="700" fill="#C85A32">lb://user-service</text>
+
+  <rect x="520" y="228" width="170" height="24" rx="6" fill="#FAF7F2"/>
+  <text x="605" y="245" text-anchor="middle" class="m" font-size="12.5" font-weight="700" fill="#C85A32">lb://tour-service</text>
+
+  <rect x="900" y="228" width="190" height="24" rx="6" fill="#FAF7F2"/>
+  <text x="995" y="245" text-anchor="middle" class="m" font-size="12.5" font-weight="700" fill="#C85A32">lb://booking-service</text>
+
+  <rect x="1275" y="228" width="220" height="24" rx="6" fill="#FAF7F2"/>
+  <text x="1385" y="245" text-anchor="middle" class="m" font-size="12.5" font-weight="700" fill="#C85A32">lb://notification-service</text>
+
+  <!-- Layer 2 label placed cleanly on left above cards -->
+  <text x="48" y="204" class="layer-lbl">TẦNG 2 · MICROSERVICES (SPRING BOOT 3.3.3)</text>
+
+  <!-- ================= TẦNG 2: 4 MICROSERVICES ================= -->
+  <!-- 1. User Service -->
+  <rect x="48" y="288" width="334" height="146" rx="16" fill="#FAF7F2" stroke="#1B4332" stroke-width="2.5" filter="url(#shadow)"/>
+  <rect x="48" y="288" width="334" height="10" rx="5" fill="#1B4332"/>
+  <text x="215" y="328" text-anchor="middle" class="f" font-size="20" font-weight="700" fill="#14261C">User Service (:8081)</text>
+  <text x="215" y="355" text-anchor="middle" class="m" font-size="14" font-weight="700" fill="#C85A32">/api/users/**</text>
+  <text x="215" y="384" text-anchor="middle" class="f" font-size="14" fill="#4A5D52">Đăng ký · Đăng nhập · BCrypt</text>
+  <text x="215" y="408" text-anchor="middle" class="f" font-size="14" fill="#4A5D52">Ký JWT · Phân quyền · Swagger</text>
+
+  <!-- 2. Tour Service -->
+  <rect x="438" y="288" width="334" height="146" rx="16" fill="#FAF7F2" stroke="#1B4332" stroke-width="2.5" filter="url(#shadow)"/>
+  <rect x="438" y="288" width="334" height="10" rx="5" fill="#1B4332"/>
+  <text x="605" y="328" text-anchor="middle" class="f" font-size="20" font-weight="700" fill="#14261C">Tour Service (:8082)</text>
+  <text x="605" y="355" text-anchor="middle" class="m" font-size="14" font-weight="700" fill="#C85A32">/api/tours/** · /uploads/**</text>
+  <text x="605" y="384" text-anchor="middle" class="f" font-size="14" fill="#4A5D52">CRUD Tour &amp; Điểm đến · Review</text>
+  <text x="605" y="408" text-anchor="middle" class="f" font-size="14" fill="#4A5D52">JPA Spec · Redis Cache · Upload ảnh</text>
+
+  <!-- 3. Booking Service -->
+  <rect x="828" y="288" width="334" height="146" rx="16" fill="#FAF7F2" stroke="#C85A32" stroke-width="2.5" filter="url(#shadow)"/>
+  <rect x="828" y="288" width="334" height="10" rx="5" fill="#C85A32"/>
+  <text x="995" y="328" text-anchor="middle" class="f" font-size="20" font-weight="700" fill="#14261C">Booking Service (:8083)</text>
+  <text x="995" y="355" text-anchor="middle" class="m" font-size="14" font-weight="700" fill="#C85A32">/api/bookings/**</text>
+  <text x="995" y="384" text-anchor="middle" class="f" font-size="14" fill="#4A5D52">Đặt/Hủy Tour · Check Slot · Chống IDOR</text>
+  <text x="995" y="408" text-anchor="middle" class="f" font-size="14" fill="#4A5D52">OpenFeign · Resilience4j · Thống kê</text>
+
+  <!-- 4. Notification Service -->
+  <rect x="1218" y="288" width="334" height="146" rx="16" fill="#FAF7F2" stroke="#0F766E" stroke-width="2.5" filter="url(#shadow)"/>
+  <rect x="1218" y="288" width="334" height="10" rx="5" fill="#0F766E"/>
+  <text x="1385" y="328" text-anchor="middle" class="f" font-size="20" font-weight="700" fill="#14261C">Notification Service (:8084)</text>
+  <text x="1385" y="355" text-anchor="middle" class="m" font-size="14" font-weight="700" fill="#0F766E">/api/notifications/**</text>
+  <text x="1385" y="384" text-anchor="middle" class="f" font-size="14" fill="#4A5D52">RabbitMQ Consumer (@RabbitListener)</text>
+  <text x="1385" y="408" text-anchor="middle" class="f" font-size="14" fill="#4A5D52">Lưu &amp; hiển thị thông báo cho Member</text>
+
+  <!-- ================= INTER-SERVICE ARROWS (UPWARD POLYGON ARROWHEADS) ================= -->
+  <!-- Booking -> Tour (OpenFeign + CircuitBreaker) -->
+  <path d="M 885 434 L 885 480 L 715 480 L 715 444" fill="none" stroke="#C85A32" stroke-width="3"/>
+  <polygon points="715,436 708,448 722,448" fill="#C85A32"/>
+  <rect x="692" y="466" width="216" height="28" rx="8" fill="#FFF3EE" stroke="#C85A32" stroke-width="1.5"/>
+  <text x="800" y="485" text-anchor="middle" class="f" font-size="13" font-weight="700" fill="#C85A32">OpenFeign + CircuitBreaker</text>
+
+  <!-- Booking -> Notification (RabbitMQ Async) -->
+  <path d="M 1105 434 L 1105 480 L 1275 480 L 1275 444" fill="none" stroke="#0F766E" stroke-width="3" stroke-dasharray="7,4"/>
+  <polygon points="1275,436 1268,448 1282,448" fill="#0F766E"/>
+  <rect x="1082" y="466" width="216" height="28" rx="8" fill="#ECFEFF" stroke="#0F766E" stroke-width="1.5"/>
+  <text x="1190" y="485" text-anchor="middle" class="f" font-size="13" font-weight="700" fill="#0F766E">RabbitMQ (booking.* async)</text>
+
+  <!-- ================= TẦNG 3: 4 DATABASES (POSTGRESQL 18) ================= -->
+  <!-- Arrows Service -> DB (proper downward arrowheads) -->
+  <line x1="215" y1="434" x2="215" y2="544" stroke="#1B4332" stroke-width="2.5"/>
+  <polygon points="215,552 208,540 222,540" fill="#1B4332"/>
+
+  <line x1="605" y1="434" x2="605" y2="544" stroke="#1B4332" stroke-width="2.5"/>
+  <polygon points="605,552 598,540 612,540" fill="#1B4332"/>
+
+  <line x1="995" y1="434" x2="995" y2="544" stroke="#1B4332" stroke-width="2.5"/>
+  <polygon points="995,552 988,540 1002,540" fill="#1B4332"/>
+
+  <line x1="1385" y1="434" x2="1385" y2="544" stroke="#0F766E" stroke-width="2.5"/>
+  <polygon points="1385,552 1378,540 1392,540" fill="#0F766E"/>
+
+  <!-- Layer 3 label with clean white backdrop -->
+  <rect x="44" y="514" width="465" height="22" rx="4" fill="#FFFFFF"/>
+  <text x="48" y="530" class="layer-lbl">TẦNG 3 · DATABASE-PER-SERVICE (POSTGRESQL 18 :5432)</text>
+
+  <!-- DB 1 -->
+  <rect x="68" y="554" width="294" height="92" rx="14" fill="#1B4332"/>
+  <text x="215" y="592" text-anchor="middle" class="m" font-size="18" font-weight="700" fill="#FAF7F2">user_db</text>
+  <text x="215" y="622" text-anchor="middle" class="f" font-size="14" fill="#C5D3CB">Bảng: users</text>
+
+  <!-- DB 2 -->
+  <rect x="458" y="554" width="294" height="92" rx="14" fill="#1B4332"/>
+  <text x="605" y="590" text-anchor="middle" class="m" font-size="18" font-weight="700" fill="#FAF7F2">tour_db + /uploads</text>
+  <text x="605" y="616" text-anchor="middle" class="f" font-size="13.5" fill="#C5D3CB">destinations · tours · reviews</text>
+  <text x="605" y="635" text-anchor="middle" class="f" font-size="13" fill="#B7C4BC">tour_images · tour_schedules</text>
+
+  <!-- DB 3 -->
+  <rect x="848" y="554" width="294" height="92" rx="14" fill="#1B4332"/>
+  <text x="995" y="592" text-anchor="middle" class="m" font-size="18" font-weight="700" fill="#FAF7F2">booking_db</text>
+  <text x="995" y="622" text-anchor="middle" class="f" font-size="14" fill="#C5D3CB">Bảng: bookings (kèm snapshot tour)</text>
+
+  <!-- DB 4 -->
+  <rect x="1238" y="554" width="294" height="92" rx="14" fill="#0F766E"/>
+  <text x="1385" y="592" text-anchor="middle" class="m" font-size="18" font-weight="700" fill="#FAF7F2">notification_db</text>
+  <text x="1385" y="622" text-anchor="middle" class="f" font-size="14" fill="#CCFBF1">Bảng: notifications</text>
+
+  <!-- ================= TẦNG 4: HẠ TẦNG DOCKER COMPOSE & MONITORING ================= -->
+  <rect x="48" y="688" width="1504" height="146" rx="16" fill="#F2ECE1" stroke="#D6CCBC" stroke-width="1.5"/>
+  <text x="72" y="718" class="layer-lbl">TẦNG 4 · HẠ TẦNG DOCKER COMPOSE &amp; GIÁM SÁT DÙNG CHUNG</text>
+
+  <!-- Infra 1: Redis -->
+  <rect x="72" y="734" width="346" height="80" rx="12" fill="#FFFFFF" stroke="#E4DCCE" stroke-width="1.5"/>
+  <text x="245" y="766" text-anchor="middle" class="f" font-size="17" font-weight="700" fill="#C85A32">Redis Cache (:6379)</text>
+  <text x="245" y="794" text-anchor="middle" class="f" font-size="13.5" fill="#4A5D52">Tour Service: @Cacheable / @CacheEvict</text>
+
+  <!-- Infra 2: RabbitMQ -->
+  <rect x="442" y="734" width="346" height="80" rx="12" fill="#FFFFFF" stroke="#E4DCCE" stroke-width="1.5"/>
+  <text x="615" y="766" text-anchor="middle" class="f" font-size="17" font-weight="700" fill="#0F766E">RabbitMQ (:5672 / UI :15672)</text>
+  <text x="615" y="794" text-anchor="middle" class="f" font-size="13.5" fill="#4A5D52">tourapp.exchange → notification.booking.queue</text>
+
+  <!-- Infra 3: Zipkin -->
+  <rect x="812" y="734" width="346" height="80" rx="12" fill="#FFFFFF" stroke="#E4DCCE" stroke-width="1.5"/>
+  <text x="985" y="766" text-anchor="middle" class="f" font-size="17" font-weight="700" fill="#1B4332">Zipkin Tracing (:9411)</text>
+  <text x="985" y="794" text-anchor="middle" class="f" font-size="13.5" fill="#4A5D52">Micrometer + Brave thu thập span từ 5 services</text>
+
+  <!-- Infra 4: Swagger & Actuator -->
+  <rect x="1182" y="734" width="346" height="80" rx="12" fill="#FFFFFF" stroke="#E4DCCE" stroke-width="1.5"/>
+  <text x="1355" y="766" text-anchor="middle" class="f" font-size="17" font-weight="700" fill="#14261C">Swagger UI &amp; Actuator</text>
+  <text x="1355" y="794" text-anchor="middle" class="f" font-size="13.5" fill="#4A5D52">/swagger-ui.html · /actuator/health &amp; circuitbreakers</text>
+</svg>
