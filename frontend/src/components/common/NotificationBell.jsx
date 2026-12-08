@@ -1,6 +1,6 @@
 import React, { useEffect, useState, useRef } from 'react';
 import { Bell, CheckCheck } from 'lucide-react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router-dom';
 import axiosClient from '../../api/axiosClient';
 import { formatDate } from '../../utils/format';
 
@@ -10,6 +10,7 @@ export default function NotificationBell() {
   const [unreadCount, setUnreadCount] = useState(0);
   const ref = useRef(null);
   const navigate = useNavigate();
+  const location = useLocation();
 
   const fetchNotifications = () => {
     axiosClient
@@ -23,9 +24,14 @@ export default function NotificationBell() {
 
   useEffect(() => {
     fetchNotifications();
-    const timer = setInterval(fetchNotifications, 15000);
+    const timer = setInterval(fetchNotifications, 4000);
     return () => clearInterval(timer);
   }, []);
+
+  useEffect(() => {
+    const t = setTimeout(fetchNotifications, 500);
+    return () => clearTimeout(t);
+  }, [location.pathname]);
 
   useEffect(() => {
     const onClickOutside = (e) => {
