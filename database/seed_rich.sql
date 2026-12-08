@@ -117,6 +117,10 @@ INSERT INTO reviews (tour_id, user_id, reviewer_name, rating, comment, created_a
 (7, 4, 'Lê Gia Huy', 5, 'Lặn ngắm san hô Hòn Mun rất thích, hướng dẫn viên chụp ảnh dưới nước cực có tâm.', '2026-07-25 14:20:00'),
 (8, 2, 'Nguyễn Nhật Minh', 5, 'Cung đường Huế - Hải Vân - Hội An quá giàu cảm xúc. Ẩm thực Huế ăn món nào cũng mê.', '2026-09-18 17:10:00'),
 (9, 3, 'Trần Phương Lan', 5, 'Các bé nhà mình mê tít Vinpearl Safari và thủy cung. Dịch vụ đón tiễn đúng giờ.', '2026-08-14 13:00:00'),
+(10, 2, 'Nguyễn Nhật Minh', 5, 'Cano ra Cù Lao Chàm chạy rất êm, nước biển trong vắt, chiều đi thuyền thúng Rừng Dừa Bảy Mẫu vui hết nấc.', '2026-07-12 18:15:00'),
+(10, 4, 'Lê Gia Huy', 4, 'Tour ngắn ngày 2N1Đ nhưng đi đủ điểm nổi bật, hải sản trưa trên đảo tươi và nhiều món.', '2026-08-03 20:40:00'),
+(11, 2, 'Nguyễn Nhật Minh', 5, 'Cung đường Hà Giang - Cao Bằng quá hùng vĩ, thác Bản Giốc ngoài đời đẹp gấp mấy lần trong ảnh.', '2026-10-22 19:05:00'),
+(11, 3, 'Trần Phương Lan', 5, 'Tài xế chạy đèo rất chắc tay, khách sạn sạch sẽ. Chuyến đi 5N4Đ đáng trải nghiệm nhất năm.', '2026-11-10 09:30:00'),
 (12, 4, 'Lê Gia Huy', 5, 'Lều glamping ấm áp, sạch sẽ, BBQ buổi tối giữa rừng thông cực kỳ đáng nhớ.', '2026-11-20 10:30:00');
 
 -- 3. BOOKING_DB: 14 Đơn đặt tour rải đều năm 2026 cho Dashboard Recharts & lịch sử Member
