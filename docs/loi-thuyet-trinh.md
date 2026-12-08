@@ -13,7 +13,7 @@
 ## 1. Mở đầu & Giới thiệu (Slide 1 → 3 · ~2 phút)
 
 **[Mở Slide 1]**
-> "Em chào thầy và các bạn. Em tên là Nguyễn Tấn Phát, MSSV 3124410265. Hôm nay em xin trình bày đồ án môn Chuyên đề J2EE với đề tài **Website bán tour du lịch VietWander**, xây dựng theo kiến trúc **Microservices**."
+> "Em chào thầy và các bạn. Hôm nay em xin trình bày đồ án môn Chuyên đề J2EE với đề tài **Website bán tour du lịch VietWander**, xây dựng theo kiến trúc **Microservices**."
 
 **[Chuyển Slide 2]**
 > "Hệ thống hỗ trợ 3 nhóm người dùng chính:
