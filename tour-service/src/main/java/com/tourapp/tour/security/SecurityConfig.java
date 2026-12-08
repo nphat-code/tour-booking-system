@@ -26,12 +26,12 @@ public class SecurityConfig {
                 .csrf(AbstractHttpConfigurer::disable)
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
-                        // Các API công khai (Guest xem được) + Swagger + Actuator
+
                         .requestMatchers(HttpMethod.GET, "/api/tours/**", "/api/destinations/**", "/uploads/**").permitAll()
                         .requestMatchers("/v3/api-docs/**", "/swagger-ui/**", "/swagger-ui.html", "/actuator/health", "/actuator/info").permitAll()
-                        // Thành viên đã đăng nhập được viết đánh giá (phải đặt trước rule POST /api/tours/** của ADMIN)
+
                         .requestMatchers(HttpMethod.POST, "/api/tours/*/reviews").authenticated()
-                        // Các thao tác thay đổi dữ liệu Tour/Destination/Upload chỉ dành cho ADMIN
+
                         .requestMatchers(HttpMethod.POST, "/api/tours/**", "/api/destinations/**").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.PUT, "/api/tours/**", "/api/destinations/**").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.DELETE, "/api/tours/**", "/api/destinations/**").hasRole("ADMIN")
@@ -42,4 +42,3 @@ public class SecurityConfig {
         return http.build();
     }
 }
-

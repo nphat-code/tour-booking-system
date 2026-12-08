@@ -36,7 +36,7 @@ export default function HomePage() {
 
   return (
     <div>
-      {/* Editorial Asymmetric Hero */}
+
       <section className="paper-grain border-b border-[#E4DCCE]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           <div className="lg:col-span-7 animate-fade-up">
@@ -56,7 +56,6 @@ export default function HomePage() {
               mọi lịch trình đều minh bạch giá, rõ số chỗ trống và xác nhận tức thì.
             </p>
 
-            {/* Compact Editorial Search Bar */}
             <form
               onSubmit={handleSearch}
               className="mt-8 bg-white p-2 rounded-2xl border border-[#E4DCCE] shadow-[0_14px_34px_-18px_rgba(20,38,28,0.22)] flex flex-col sm:flex-row gap-2"
@@ -133,7 +132,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Destinations Strip */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16">
         <div className="flex flex-wrap items-end justify-between gap-4 mb-8">
           <div>
@@ -172,7 +170,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Featured Tours */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16">
         <div className="flex flex-wrap items-end justify-between gap-4 mb-8">
           <div>
@@ -208,7 +205,6 @@ export default function HomePage() {
         )}
       </section>
 
-      {/* Editorial Promise Strip */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20">
         <div className="bg-[#F2ECE1] border border-[#E4DCCE] rounded-3xl p-8 lg:p-12 grid grid-cols-1 md:grid-cols-3 gap-8 divide-y md:divide-y-0 md:divide-x divide-[#DFD5C5]">
           <div className="pt-2 md:pt-0 md:pr-6">
@@ -237,4 +233,3 @@ export default function HomePage() {
     </div>
   );
 }
-

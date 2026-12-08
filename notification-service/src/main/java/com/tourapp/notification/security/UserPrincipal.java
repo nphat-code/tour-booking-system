@@ -15,4 +15,3 @@ public class UserPrincipal {
     public String getEmail() { return email; }
     public String getRole() { return role; }
 }
-

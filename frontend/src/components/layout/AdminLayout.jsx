@@ -96,4 +96,3 @@ export default function AdminLayout({ title, subtitle, actions, children }) {
     </div>
   );
 }
-

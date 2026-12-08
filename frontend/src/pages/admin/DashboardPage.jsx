@@ -87,7 +87,7 @@ export default function DashboardPage() {
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-            {/* Monthly Revenue Chart */}
+
             <div className="lg:col-span-8 bg-white rounded-2xl border border-[#E4DCCE] p-6">
               <div className="flex items-center justify-between mb-6">
                 <div>
@@ -122,7 +122,6 @@ export default function DashboardPage() {
               </div>
             </div>
 
-            {/* Status Breakdown + Top Tours */}
             <div className="lg:col-span-4 space-y-6">
               <div className="bg-white rounded-2xl border border-[#E4DCCE] p-6">
                 <h2 className="font-display text-lg font-semibold text-[#14261C] mb-4">Trạng thái đơn</h2>
@@ -176,4 +175,3 @@ export default function DashboardPage() {
     </AdminLayout>
   );
 }
-

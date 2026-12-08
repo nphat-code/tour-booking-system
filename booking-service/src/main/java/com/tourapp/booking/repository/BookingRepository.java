@@ -22,4 +22,3 @@ public interface BookingRepository extends JpaRepository<Booking, Long> {
            "WHERE b.tourId = :tourId AND b.status <> com.tourapp.booking.model.BookingStatus.CANCELLED")
     int sumBookedSeatsByTourId(@Param("tourId") Long tourId);
 }
-

@@ -28,4 +28,3 @@ export default function StarRating({ value = 0, onChange, size = 'sm' }) {
     </div>
   );
 }
-

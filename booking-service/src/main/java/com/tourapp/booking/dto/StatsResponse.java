@@ -56,4 +56,3 @@ public class StatsResponse {
     public List<TopTourDto> getTopTours() { return topTours; }
     public void setTopTours(List<TopTourDto> topTours) { this.topTours = topTours; }
 }
-

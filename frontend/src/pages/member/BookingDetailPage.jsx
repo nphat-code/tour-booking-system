@@ -66,7 +66,7 @@ export default function BookingDetailPage() {
       </Link>
 
       <div className="bg-white rounded-3xl border border-[#E4DCCE] overflow-hidden shadow-[0_20px_50px_-30px_rgba(20,38,28,0.28)]">
-        {/* Ticket Header */}
+
         <div className="bg-[#14261C] text-[#FAF7F2] p-6 sm:p-8 flex flex-wrap items-center justify-between gap-4">
           <div>
             <div className="text-xs uppercase tracking-[0.2em] text-[#B68A4A]">Phiếu xác nhận đặt tour</div>
@@ -80,7 +80,7 @@ export default function BookingDetailPage() {
         </div>
 
         <div className="p-6 sm:p-8 space-y-8">
-          {/* Tour Info */}
+
           <div className="flex flex-col sm:flex-row gap-5 pb-6 border-b border-[#EFE8DC]">
             <img
               src={resolveImageUrl(booking.tourThumbnailUrl)}
@@ -98,7 +98,6 @@ export default function BookingDetailPage() {
             </div>
           </div>
 
-          {/* Contact & Payment Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className="p-5 rounded-2xl bg-[#FAF7F2] border border-[#E4DCCE] space-y-2.5 text-sm">
               <h3 className="font-display text-lg font-semibold text-[#14261C] mb-2">Thông tin liên hệ</h3>
@@ -127,7 +126,6 @@ export default function BookingDetailPage() {
             </div>
           </div>
 
-          {/* Actions */}
           <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
             <Link
               to={`/tours/${booking.tourId}`}
@@ -152,4 +150,3 @@ export default function BookingDetailPage() {
     </div>
   );
 }
-

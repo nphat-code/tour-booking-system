@@ -97,7 +97,7 @@ export default function BookingPage() {
 
       <form onSubmit={handleSubmit} className="grid grid-cols-1 lg:grid-cols-12 gap-8">
         <div className="lg:col-span-7 space-y-6">
-          {/* Passengers */}
+
           <div className="bg-white rounded-2xl border border-[#E4DCCE] p-6">
             <h2 className="font-display text-xl font-semibold text-[#14261C] mb-4">1. Số lượng hành khách</h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -135,7 +135,6 @@ export default function BookingPage() {
             </p>
           </div>
 
-          {/* Contact */}
           <div className="bg-white rounded-2xl border border-[#E4DCCE] p-6 space-y-4">
             <h2 className="font-display text-xl font-semibold text-[#14261C]">2. Thông tin liên hệ</h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -181,7 +180,6 @@ export default function BookingPage() {
             </div>
           </div>
 
-          {/* Payment Method */}
           <div className="bg-white rounded-2xl border border-[#E4DCCE] p-6 space-y-3">
             <h2 className="font-display text-xl font-semibold text-[#14261C] mb-2">3. Phương thức thanh toán</h2>
             {PAYMENT_OPTIONS.map(({ id, label, desc, icon: Icon }) => {
@@ -211,7 +209,6 @@ export default function BookingPage() {
           </div>
         </div>
 
-        {/* Sticky Order Summary */}
         <div className="lg:col-span-5">
           <div className="sticky top-24 bg-white rounded-3xl border border-[#E4DCCE] overflow-hidden shadow-[0_20px_45px_-28px_rgba(20,38,28,0.28)]">
             <div className="aspect-[16/9] bg-[#F2ECE1]">
@@ -261,4 +258,3 @@ export default function BookingPage() {
     </div>
   );
 }
-

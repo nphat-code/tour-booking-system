@@ -26,13 +26,13 @@ public class SecurityConfig {
                 .csrf(AbstractHttpConfigurer::disable)
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
-                        // Công khai: kiểm tra số chỗ đã đặt của 1 tour + Swagger + Actuator
+
                         .requestMatchers(HttpMethod.GET, "/api/bookings/tour/*/booked-seats").permitAll()
                         .requestMatchers("/v3/api-docs/**", "/swagger-ui/**", "/swagger-ui.html", "/actuator/**").permitAll()
-                        // API cho thành viên đã đăng nhập
+
                         .requestMatchers(HttpMethod.POST, "/api/bookings").authenticated()
                         .requestMatchers("/api/bookings/my", "/api/bookings/my/**").authenticated()
-                        // API chỉ dành cho ADMIN
+
                         .requestMatchers("/api/bookings/stats", "/api/bookings/stats/**").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.GET, "/api/bookings").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.PUT, "/api/bookings/*/status").hasRole("ADMIN")
@@ -43,4 +43,3 @@ public class SecurityConfig {
         return http.build();
     }
 }
-

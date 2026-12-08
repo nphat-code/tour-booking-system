@@ -127,4 +127,3 @@ public class Tour {
     public List<TourSchedule> getSchedules() { return schedules; }
     public void setSchedules(List<TourSchedule> schedules) { this.schedules = schedules; }
 }
-

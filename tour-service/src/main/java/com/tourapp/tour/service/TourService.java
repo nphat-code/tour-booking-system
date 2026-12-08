@@ -240,4 +240,3 @@ public class TourService {
         return res;
     }
 }
-

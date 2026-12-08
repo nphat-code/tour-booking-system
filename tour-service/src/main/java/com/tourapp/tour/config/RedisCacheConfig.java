@@ -75,4 +75,3 @@ public class RedisCacheConfig implements CachingConfigurer {
         };
     }
 }
-

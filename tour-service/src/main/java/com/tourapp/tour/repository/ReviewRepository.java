@@ -15,4 +15,3 @@ public interface ReviewRepository extends JpaRepository<Review, Long> {
     @Query("SELECT AVG(r.rating) FROM Review r WHERE r.tour.id = :tourId")
     Double findAverageRatingByTourId(@Param("tourId") Long tourId);
 }
-

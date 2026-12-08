@@ -56,4 +56,3 @@ public class NotificationController {
         return ResponseEntity.ok(Map.of("updated", unread.size()));
     }
 }
-

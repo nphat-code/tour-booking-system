@@ -20,4 +20,3 @@ public class MonthlyRevenueDto {
     public long getBookingCount() { return bookingCount; }
     public BigDecimal getRevenue() { return revenue; }
 }
-

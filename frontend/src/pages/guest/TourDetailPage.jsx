@@ -96,7 +96,7 @@ export default function TourDetailPage() {
       </Link>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
-        {/* Left column: Gallery + Info + Schedule + Reviews */}
+
         <div className="lg:col-span-8 space-y-10">
           <div>
             <div className="flex flex-wrap items-center gap-3 text-xs font-medium mb-3">
@@ -120,7 +120,6 @@ export default function TourDetailPage() {
             </h1>
           </div>
 
-          {/* Gallery */}
           <div className="space-y-3">
             <div className="aspect-[16/10] rounded-3xl overflow-hidden border border-[#E4DCCE] bg-[#F2ECE1]">
               <img
@@ -146,13 +145,11 @@ export default function TourDetailPage() {
             )}
           </div>
 
-          {/* Description */}
           <div className="bg-white rounded-2xl border border-[#E4DCCE] p-6 sm:p-8">
             <h2 className="font-display text-2xl font-semibold text-[#14261C] mb-3">Tổng quan hành trình</h2>
             <p className="text-[#4A5D52] leading-relaxed whitespace-pre-line">{tour.description}</p>
           </div>
 
-          {/* Day-by-day Schedule */}
           {tour.schedules && tour.schedules.length > 0 && (
             <div className="bg-white rounded-2xl border border-[#E4DCCE] p-6 sm:p-8">
               <h2 className="font-display text-2xl font-semibold text-[#14261C] mb-6">Lịch trình chi tiết</h2>
@@ -174,7 +171,6 @@ export default function TourDetailPage() {
             </div>
           )}
 
-          {/* Reviews Section */}
           <div className="bg-white rounded-2xl border border-[#E4DCCE] p-6 sm:p-8">
             <div className="flex items-center justify-between mb-6">
               <h2 className="font-display text-2xl font-semibold text-[#14261C] flex items-center gap-2">
@@ -241,7 +237,6 @@ export default function TourDetailPage() {
           </div>
         </div>
 
-        {/* Right sticky booking summary card */}
         <div className="lg:col-span-4">
           <div className="sticky top-24 bg-white rounded-3xl border border-[#E4DCCE] p-6 shadow-[0_20px_45px_-28px_rgba(20,38,28,0.3)] space-y-5">
             <div>
@@ -294,4 +289,3 @@ export default function TourDetailPage() {
     </div>
   );
 }
-

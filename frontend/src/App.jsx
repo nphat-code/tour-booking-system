@@ -41,7 +41,7 @@ export default function App() {
       <AuthProvider>
         <ToastProvider>
           <Routes>
-            {/* Public + Member Shell */}
+
             <Route element={<PublicShell />}>
               <Route path="/" element={<HomePage />} />
               <Route path="/tours" element={<SearchPage />} />
@@ -83,7 +83,6 @@ export default function App() {
               />
             </Route>
 
-            {/* Admin Console */}
             <Route
               path="/admin"
               element={
@@ -132,4 +131,3 @@ export default function App() {
     </BrowserRouter>
   );
 }
-

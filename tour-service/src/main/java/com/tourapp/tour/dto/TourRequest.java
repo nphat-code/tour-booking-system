@@ -84,4 +84,3 @@ public class TourRequest {
     public List<TourScheduleDto> getSchedules() { return schedules; }
     public void setSchedules(List<TourScheduleDto> schedules) { this.schedules = schedules; }
 }
-

@@ -48,4 +48,3 @@ public class DestinationController {
         return ResponseEntity.ok(Map.of("message", "Đã xóa điểm đến thành công"));
     }
 }
-

@@ -81,7 +81,6 @@ export default function SearchPage() {
         </div>
       </div>
 
-      {/* Filter Bar */}
       <form
         onSubmit={handleSubmit}
         className="bg-white rounded-2xl border border-[#E4DCCE] p-5 mb-8 grid grid-cols-1 md:grid-cols-12 gap-4 items-end"
@@ -220,4 +219,3 @@ export default function SearchPage() {
     </div>
   );
 }
-

@@ -7,7 +7,6 @@ const axiosClient = axios.create({
   },
 });
 
-// Tự động gắn JWT Token vào Header nếu đã đăng nhập
 axiosClient.interceptors.request.use(
   (config) => {
     const token = localStorage.getItem('token');
@@ -19,7 +18,6 @@ axiosClient.interceptors.request.use(
   (error) => Promise.reject(error)
 );
 
-// Xử lý phản hồi và lỗi tập trung
 axiosClient.interceptors.response.use(
   (response) => response.data,
   (error) => {

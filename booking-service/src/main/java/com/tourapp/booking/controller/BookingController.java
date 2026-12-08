@@ -79,4 +79,3 @@ public class BookingController {
         return ResponseEntity.ok(bookingService.getMonthlyStats(year));
     }
 }
-

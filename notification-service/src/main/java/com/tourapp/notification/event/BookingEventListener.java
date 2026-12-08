@@ -35,4 +35,3 @@ public class BookingEventListener {
         log.info("Saved async notification for user {} (booking {})", event.getUserId(), event.getBookingCode());
     }
 }
-

@@ -36,4 +36,3 @@ public class ReviewController {
                 .body(reviewService.createReview(tourId, request, principal));
     }
 }
-

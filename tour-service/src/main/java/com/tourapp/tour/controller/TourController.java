@@ -86,4 +86,3 @@ public class TourController {
         return ResponseEntity.status(HttpStatus.CREATED).body(Map.of("url", url));
     }
 }
-

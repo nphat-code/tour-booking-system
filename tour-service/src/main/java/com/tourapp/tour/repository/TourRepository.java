@@ -7,4 +7,3 @@ import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
 public interface TourRepository extends JpaRepository<Tour, Long>, JpaSpecificationExecutor<Tour> {
     long countByDestinationId(Long destinationId);
 }
-

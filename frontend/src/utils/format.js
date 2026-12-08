@@ -40,4 +40,3 @@ export const PAYMENT_METHOD_LABELS = {
   BANK_TRANSFER: 'Chuyển khoản ngân hàng',
   MOMO: 'Ví điện tử MoMo',
 };
-

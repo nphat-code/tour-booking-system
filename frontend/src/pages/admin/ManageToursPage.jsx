@@ -233,7 +233,6 @@ export default function ManageToursPage() {
         </div>
       </div>
 
-      {/* Create / Edit Modal */}
       {modalOpen && (
         <div className="fixed inset-0 z-50 bg-[#14261C]/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
           <div className="bg-white rounded-3xl border border-[#E4DCCE] max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8">
@@ -341,7 +340,6 @@ export default function ManageToursPage() {
                 </div>
               </div>
 
-              {/* Thumbnail URL or Upload */}
               <div>
                 <label className="block text-xs font-semibold uppercase text-[#4A5D52] mb-1">Ảnh đại diện (URL hoặc Upload file)</label>
                 <div className="flex gap-2">
@@ -376,7 +374,6 @@ export default function ManageToursPage() {
                 />
               </div>
 
-              {/* Schedules */}
               <div className="pt-2 border-t border-[#EFE8DC]">
                 <div className="flex items-center justify-between mb-2">
                   <label className="text-xs font-semibold uppercase text-[#4A5D52]">Lịch trình từng ngày</label>
@@ -467,4 +464,3 @@ export default function ManageToursPage() {
     </AdminLayout>
   );
 }
-

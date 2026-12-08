@@ -89,4 +89,3 @@ public class DestinationService {
         return res;
     }
 }
-

@@ -47,7 +47,7 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
                     }
                 }
             } catch (Exception ignored) {
-                // Token không hợp lệ hoặc hết hạn
+
             }
         }
 
