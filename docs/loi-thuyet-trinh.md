@@ -16,7 +16,7 @@
 > "Em chào thầy và các bạn. Em tên là Nguyễn Tấn Phát, MSSV 3124410265. Hôm nay em xin trình bày đồ án môn Chuyên đề J2EE với đề tài **Website bán tour du lịch VietWander**, xây dựng theo kiến trúc **Microservices**."
 
 **[Chuyển Slide 2]**
-> "Hệ thống hỗ trợ 3 nhóm người dùng với tổng cộng 14 màn hình:
+> "Hệ thống hỗ trợ 3 nhóm người dùng chính:
 > - **Guest** xem trang chủ, tìm kiếm/lọc tour, xem chi tiết lịch trình, số chỗ trống thực tế và đăng ký/đăng nhập.
 > - **Member** đặt tour, xem lịch sử, hủy đơn, nhận thông báo tự động và viết đánh giá.
 > - **Admin** xem Dashboard doanh thu 12 tháng, quản lý Tour (có upload ảnh và lịch trình), quản lý Điểm đến, duyệt đơn đặt và quản lý tài khoản người dùng."
@@ -75,6 +75,7 @@
 ## 4. Kết luận (Slide 4 → 6 · ~1,5 phút)
 
 **[Chuyển nhanh Slide 4 → 5 → 6]**
-> "Tóm lại, đồ án đã hoàn thiện 6 Spring Boot services, 4 database PostgreSQL độc lập, hạ tầng Docker Compose (Redis, Zipkin, RabbitMQ) và Frontend React 14 màn hình.
+> "Tóm lại, đồ án đã hoàn thiện 6 Spring Boot services, 4 database PostgreSQL độc lập, hạ tầng Docker Compose (Redis, Zipkin, RabbitMQ) và giao diện Frontend React cho 3 nhóm người dùng.
 > Về hạn chế: phần thanh toán hiện mới dừng ở bước chọn phương thức và Admin xác nhận thủ công, và Notification mới hiển thị trên web chứ chưa gửi email SMTP. Hướng tới em sẽ tích hợp cổng thanh toán sandbox (VNPay/MoMo), gửi email tự động và đóng gói toàn bộ ứng dụng lên Docker.
 > Em xin kết thúc phần trình bày, cảm ơn thầy và các bạn đã lắng nghe. Em sẵn sàng trả lời câu hỏi của thầy ạ."
+
